@@ -1,6 +1,6 @@
 /* Anispi home-screen app: the whole game is cached on the device, so it opens offline.
    Updates: the cached game opens at once; a new version is fetched in the background and used next launch. */
-const C='anispi-1a4b8b2468';
+const C='anispi-5937edddbd';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});

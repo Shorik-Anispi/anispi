@@ -30,3 +30,10 @@ Anything pushed to `main` goes live for players, so work on a branch and open a 
 
 A check that could not run reports **NOT ASSESSED** and says what was missing. Never report a pass
 for something that was not actually checked.
+
+## Godot (future projects and experiments)
+Soul Masters stays HTML. For Godot work read `.claude/godot/README.md` (our setup and lessons), use the
+`/godot-build` skill to install, export and test, and the agents `godot-specialist`,
+`godot-gdscript-specialist`, `godot-shader-specialist` (plus `godot-csharp-specialist` and
+`godot-gdextension-specialist` if a project ever needs C# or native code). Rules in `.claude/rules/`
+load automatically for `.tscn`, `.tres` and `.gdshader` files.

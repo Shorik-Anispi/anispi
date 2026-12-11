@@ -1,6 +1,6 @@
 # Third-party notices
 
-The skills and agent in this folder are adapted from **Claude Code Game Studios**
+The skills, agents, rules and Godot reference notes in this folder are adapted from **Claude Code Game Studios**
 (https://github.com/Donchitos/Claude-Code-Game-Studios, commit abc0de7), used under the MIT License:
 
 ```

@@ -328,43 +328,71 @@ h1 span{color:var(--b)}
 #ttl.menu .tlogo{animation:tin 1.8s ease-out both}
 @keyframes tin{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:none}}
 #tpane{position:relative;margin-top:auto;margin-bottom:max(6vh,24px);width:min(88%,360px);display:flex;flex-direction:column;gap:11px;align-items:stretch}
-#tpane .tap{align-self:center;position:relative;background:linear-gradient(#2a1d5ccc,#120c30e6);border:2px solid #e8c46a;border-radius:999px;color:#fff6e0;font:12px 'Press Start 2P',monospace;letter-spacing:1px;
-  text-shadow:0 2px 0 #1a1230;padding:15px 26px;cursor:pointer;box-shadow:0 0 0 3px #1a1230,0 0 22px #9b6bffaa;margin-bottom:4vh}
+#tpane .tap{align-self:center;position:relative;display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:4vh;padding:13px 22px;color:#6a3e10;font:12px 'Press Start 2P',monospace;letter-spacing:1px;
+  text-shadow:0 1px 0 #fff;border:2px solid #3a2614;border-radius:8px;
+  background:repeating-linear-gradient(115deg,#0000 0 18px,#b9a68a22 19px,#0000 21px),radial-gradient(ellipse 70% 60% at 30% 25%,#fff,#0000 70%),linear-gradient(#fbf7ef,#e4d9c4);
+  box-shadow:0 0 0 2px #e8c46a,0 0 0 4px #3a2614,0 6px 0 2px #2a1a10,0 0 30px #b48cffaa}
+#tpane .tap::before,#tpane .tap::after{content:'';position:absolute;inset:-6px;border-radius:12px;border:2px solid #d8c4ff;animation:tring 2.6s ease-out infinite;pointer-events:none}
+#tpane .tap::after{animation-delay:1.3s}
+#tpane .tap i{width:10px;height:10px;transform:rotate(45deg);background:radial-gradient(circle at 35% 35%,#fff,#b58cff 50%,#5b34b8);border:1.5px solid #2a145a;box-shadow:0 0 8px #b48cff;flex:none}
 #tpane .tap span{animation:tblink 1.8s ease-in-out infinite}
-#tpane .tap::before,#tpane .tap::after{content:'';position:absolute;inset:-3px;border-radius:999px;border:2px solid #c9a6ff;animation:tring 2.4s ease-out infinite;pointer-events:none}
-#tpane .tap::after{animation-delay:1.2s}
-@keyframes tring{from{transform:scale(1);opacity:.9}to{transform:scale(1.35,1.7);opacity:0}}
-@keyframes tblink{0%,100%{opacity:1}50%{opacity:.45}}
-#tpane .tb{display:grid;grid-template-columns:50px minmax(0,1fr);align-items:center;gap:12px;width:100%;text-align:left;color:#3a2a1a;cursor:pointer;padding:9px 14px 9px 9px;border:3px solid #4a3020;border-radius:12px;
-  background:linear-gradient(#b8863e,#b8863e) 5px 5px/12px 3px no-repeat,linear-gradient(#b8863e,#b8863e) 5px 5px/3px 12px no-repeat,linear-gradient(#b8863e,#b8863e) calc(100% - 5px) calc(100% - 5px)/12px 3px no-repeat,linear-gradient(#b8863e,#b8863e) calc(100% - 5px) calc(100% - 5px)/3px 12px no-repeat,
-   radial-gradient(ellipse 60% 30% at 25% 35%,#e9e1d4aa,#0000 70%),radial-gradient(ellipse 50% 26% at 78% 80%,#ddd3c499,#0000 70%),linear-gradient(#fdfbf6,#e8e0d0);
-  box-shadow:0 5px 0 #1a1230bb,0 0 22px #9b6bff55;font:700 19px/1.1 Georgia,'Times New Roman',serif;animation:tslab .55s cubic-bezier(.2,1.25,.4,1) both;transition:transform .12s}
+#tpane .tap:active{transform:translateY(3px)}
+@keyframes tring{from{transform:scale(1);opacity:.9}to{transform:scale(1.25,1.7);opacity:0}}
+@keyframes tblink{0%,100%{opacity:1}50%{opacity:.55}}
+/* the menu buttons: carved marble plaques. Fluted column ends, a gold Greek key on a terracotta band, engraved lettering and a soul-gem medallion */
+#tpane .tb{position:relative;overflow:hidden;display:grid;grid-template-columns:54px minmax(0,1fr) 18px;align-items:center;gap:12px;width:100%;min-height:74px;text-align:left;color:#3a2a1a;cursor:pointer;
+  padding:8px 22px 16px 22px;border:2px solid #3a2614;border-radius:6px;
+  background:
+   repeating-linear-gradient(90deg,#d8cdb8 0 1px,#fbf8f1 1px 4px) 0 0/12px 100% no-repeat,
+   repeating-linear-gradient(90deg,#d8cdb8 0 1px,#fbf8f1 1px 4px) 100% 0/12px 100% no-repeat,
+   repeating-linear-gradient(118deg,#0000 0 26px,#a8977a1c 27px,#0000 29px,#0000 61px,#a8977a14 62px,#0000 63px),
+   radial-gradient(ellipse 55% 70% at 28% 20%,#ffffff,#fff0 70%),radial-gradient(ellipse 50% 60% at 85% 90%,#ddd2bf99,#0000 70%),
+   linear-gradient(#fdfaf4,#ebe2d1);
+  box-shadow:inset 0 2px 0 #fff,inset 0 -1px 0 #c9bba3,inset 12px 0 0 -10px #b9a68a,inset -12px 0 0 -10px #b9a68a,0 6px 0 #2a1a10,0 10px 18px #0009,0 0 26px #9b6bff44;
+  font:700 18px/1.1 Georgia,'Times New Roman',serif;animation:tslab .55s cubic-bezier(.2,1.25,.4,1) both;transition:transform .1s,box-shadow .1s}
+#tpane .tb::after{content:'';position:absolute;left:0;right:0;bottom:0;height:9px;border-top:2px solid #3a2614;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M0 6h8.5V1h-6v3.2h3' fill='none' stroke='%23f3d27a' stroke-width='1.2'/%3E%3C/svg%3E") 0 1px/12px 7px repeat-x,linear-gradient(#c4643f,#9a4426)}
+#tpane .tb .sh{position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,#fff0,#ffffffb0,#e9dcff80,#fff0);transform:skewX(-18deg);animation:tsweep 4.5s ease-in-out 1.2s infinite;pointer-events:none}
+@keyframes tsweep{0%,60%{left:-40%}100%{left:130%}}
 #tpane .tb:nth-child(2){animation-delay:.08s}#tpane .tb:nth-child(3){animation-delay:.16s}
-@keyframes tslab{from{transform:translateY(40px) scale(.9);opacity:0}}
-#tpane .tb:active{transform:translateY(3px);box-shadow:0 2px 0 #1a1230bb,0 0 22px #9b6bff88}
-#tpane .tb .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;overflow:hidden;border:2px solid #4a3020;box-shadow:inset 0 -3px 0 #0002,0 2px 0 #4a3020;
-  background:radial-gradient(circle at 35% 30%,#fff3c4,#e2b456 55%,#a8712a)}
-#tpane .tb .ic svg{width:30px;height:30px}
-#tpane .tb .ic .lead{display:grid;place-items:center;width:100%;height:100%;background:radial-gradient(circle at 50% 40%,#f2e8ff,#b48cff 55%,#5b34b8)}
-#tpane .tb .ic canvas{width:44px;height:44px;margin-top:2px}
-#tpane .tb small{display:block;font:400 14px/1.3 'Trebuchet MS',sans-serif;color:#6a5040;margin-top:4px}
+@keyframes tslab{from{transform:translateY(40px) scale(.92);opacity:0}}
+#tpane .tb:active{transform:translateY(4px);box-shadow:inset 0 2px 0 #fff,0 2px 0 #2a1a10,0 4px 10px #0009,0 0 30px #b48cff88}
+#tpane .tb:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+#tpane .tb .ic{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(circle at 38% 30%,#ffffff,#e2d2ff 30%,#9b6bff 70%,#4a2a98);
+  box-shadow:0 0 0 3px #e8c46a,0 0 0 5px #3a2614,0 3px 0 5px #2a1a10,inset 0 -4px 6px #2a145a66,0 0 16px #b48cffaa}
+#tpane .tb .ic::after{content:'';position:absolute;left:18%;top:10%;width:38%;height:24%;border-radius:50%;background:#ffffffa0;filter:blur(1px);pointer-events:none}
+#tpane .tb[data-a="n"] .ic{background:radial-gradient(circle at 38% 30%,#ffffff,#fff1c8 30%,#ffb85a 70%,#c4643f)}
+#tpane .tb[data-a="l"] .ic,#tpane .tcard .tb.gold .ic{background:radial-gradient(circle at 38% 30%,#ffffff,#d8f6ff 30%,#6cc6ec 70%,#2a6f9a)}
+#tpane .tb[data-a="b"] .ic{background:radial-gradient(circle at 38% 30%,#ffffff,#f3ede2 35%,#c9bba3 75%,#8a7a62)}
+#tpane .tb .ic svg{width:30px;height:30px;position:relative;z-index:1}
+#tpane .tb .ic .lead{display:grid;place-items:center;width:100%;height:100%}
+#tpane .tb .ic canvas{width:46px;height:46px;margin-top:3px;position:relative;z-index:1;filter:drop-shadow(0 1px 0 #2a145a)}
+#tpane .tb .tt{font:700 17px/1.1 Georgia,'Times New Roman',serif;letter-spacing:.14em;text-transform:uppercase;color:#7a4a14;text-shadow:0 1px 0 #fff,0 -1px 0 #c9a46a55}
+#tpane .tb small{display:block;font:400 13.5px/1.3 'Trebuchet MS',sans-serif;letter-spacing:0;text-transform:none;color:#5a4636;margin-top:5px;text-shadow:none}
 #tpane .tb small em{display:block;font-style:normal;color:#8a7a68;font-size:12px}
+#tpane .tb .go{width:12px;height:12px;border-top:3px solid #b8863e;border-right:3px solid #b8863e;transform:rotate(45deg);justify-self:end;filter:drop-shadow(0 1px 0 #fff);animation:tnudge 1.6s ease-in-out infinite}
+@keyframes tnudge{0%,100%{translate:0}50%{translate:3px}}
 #tpane .tb .sig{display:inline-flex;gap:3px;margin-left:7px;vertical-align:middle}
 #tpane .tb .sig b{width:7px;height:7px;transform:rotate(45deg);background:radial-gradient(circle at 35% 35%,#fff6c0,#ffd23f 55%,#b8862a);border:1px solid #6a4a10}
 #tpane .tb .sig b.o{background:#e6dccb;border-color:#b9a68a}
-#tpane .tb.gold{border-color:#4a3020;box-shadow:0 5px 0 #1a1230bb,0 0 0 2px #ffd23f,0 0 26px #ffd23f88}
-#tpane .tb.warn{background:linear-gradient(#ffe2d4,#f4b9a0);color:#6e2a14}
-#tpane .tb.warn .ic{background:radial-gradient(circle at 35% 30%,#fff0e0,#f0a070 55%,#b5502c)}
+#tpane .tb.gold{min-height:84px;box-shadow:inset 0 2px 0 #fff,0 0 0 2px #ffd23f,0 0 0 4px #3a2614,0 7px 0 3px #2a1a10,0 12px 20px #0009,0 0 34px #ffd23f88;animation:tslab .55s cubic-bezier(.2,1.25,.4,1) both,tpulse 3s ease-in-out .6s infinite}
+@keyframes tpulse{0%,100%{box-shadow:inset 0 2px 0 #fff,0 0 0 2px #ffd23f,0 0 0 4px #3a2614,0 7px 0 3px #2a1a10,0 12px 20px #0009,0 0 26px #ffd23f66}50%{box-shadow:inset 0 2px 0 #fff,0 0 0 2px #ffe680,0 0 0 4px #3a2614,0 7px 0 3px #2a1a10,0 12px 20px #0009,0 0 44px #c9a6ffcc}}
+#tpane .tb.gold .tt{font-size:19px}
+#tpane .tb.warn{background:repeating-linear-gradient(118deg,#0000 0 26px,#a8504a1c 27px,#0000 29px),radial-gradient(ellipse 55% 70% at 28% 20%,#fff6f0,#fff0 70%),linear-gradient(#ffe9dc,#f2c0a6)}
+#tpane .tb.warn .tt{color:#8a2a14}
+#tpane .tb.warn .ic{background:radial-gradient(circle at 38% 30%,#ffffff,#ffe0c8 30%,#ff8a5a 70%,#a83a1c)}
 #tpane .tcard{color:#3a2a1a;border:3px solid #4a3020;border-radius:12px;padding:0 12px 12px;display:flex;flex-direction:column;gap:10px;animation:tslab .45s cubic-bezier(.2,1.25,.4,1) both;
   background:radial-gradient(ellipse 60% 22% at 25% 35%,#e9e1d4aa,#0000 70%),linear-gradient(#fdfbf6,#ece5d8);box-shadow:0 6px 0 #1a1230aa,0 0 30px #9b6bff66}
 #tpane .tcard .th{margin:0 -12px;padding:9px 14px 8px;color:#fff6e0;font:700 19px/1.1 Georgia,'Times New Roman',serif;text-shadow:0 2px 0 #5a2a14;border-bottom:3px solid #4a3020;border-radius:9px 9px 0 0;
   background:repeating-linear-gradient(90deg,#0000 0 4px,#f3d9b4 4px 6px,#0000 6px 12px) 0 100%/100% 3px no-repeat,linear-gradient(#d9734a,#b5502c)}
 #tpane .tcard p{font:400 15px/1.35 'Trebuchet MS',sans-serif;margin:0;color:#5a4030}
 #tpane .tcard p.bad{color:#b5302c;font-weight:700}
-#tpane .tcard .tb{animation:none;box-shadow:0 4px 0 #4a302066}
+#tpane .tcard .tb{animation:none}
 #tpane .tmsg{font:20px 'VT323',monospace;color:#fff6e0;text-align:center;text-shadow:0 2px 0 #1a1230}
 #tpane textarea{width:100%;height:96px;font:13px ui-monospace,monospace;border:2px solid #c9b896;border-radius:8px;padding:8px;background:#fffdf8;color:#3a2a1a;resize:none}
 .tver{position:absolute;bottom:8px;font:16px 'VT323',monospace;color:#9a8ac8;opacity:.7}
+#tpane .tb[data-a="b"] .go{display:none}
 /* cinematic story: painted shots that slowly pan and zoom, black bars, drifting soul motes, subtitles in the lower bar */
 #cine{position:absolute;inset:0;z-index:4;background:#05030f;overflow:hidden}
 #cine .shot{position:absolute;left:0;right:0;top:9%;bottom:24%;background:#05030f center/cover no-repeat;opacity:0;transition:opacity 1.3s ease}
@@ -3715,14 +3743,14 @@ function title(sp){return new Promise(res=>{const T=$('#ttl'),pane=$('#tpane');i
   const done=r=>{if(gone)return;gone=true;document.removeEventListener('keydown',key);scn.flare();T.classList.add('out');setTimeout(()=>{T.hidden=true;fx.stop();scn.stop()},900);res(r)};
   const on=(a,f)=>pane.querySelectorAll(`[data-a="${a}"]`).forEach(b=>b.onclick=f);
   const ago=t=>{if(!t||t<1e12)return'';const m=Math.round((Date.now()-t)/6e4);return m<2?'Saved just now':m<60?`Saved ${m} min ago`:m<1440?`Saved ${Math.round(m/60)} h ago`:`Saved ${Math.round(m/1440)} day${Math.round(m/1440)===1?'':'s'} ago`};
-  const tb=(a,cls,ic,t,sm)=>`<button class="tb ${cls}" data-a="${a}"><span class="ic">${ic}</span><span class="tt">${t}<small>${sm}</small></span></button>`;
+  const tb=(a,cls,ic,t,sm)=>`<button class="tb ${cls}" data-a="${a}"><i class="sh"></i><span class="ic">${ic}</span><span class="tt">${t}${sm?`<small>${sm}</small>`:''}</span><span class="go"></span></button>`;
   const head=(t,p)=>`<div class="tcard"><div class="th">${t}</div>${p?`<p>${p}</p>`:''}`;
   const menuV=s=>{const b=[];
     if(s){const m=s.team[0],n=(s.badges||[]).length;
       b.push(tb('c','gold','<i class="lead"></i>','Continue',`${esc(s.name||'You')} · ${esc(nm(m))} Lv ${m.lv}<span class="sig">${'<b></b>'.repeat(n)}${'<b class="o"></b>'.repeat(Math.max(0,5-n))}</span>${ago(s.t)?`<em>${ago(s.t)}</em>`:''}`))}
     b.push(tb('n','',TIC.newg,'New Game',s?'Start a new journey':'Begin your journey in Verdance'),tb('l','',TIC.load,'Load Game','Paste a saved game'));
     pane.innerHTML=b.join('');pane.classList.remove('sub');
-    if(s){try{const m=s.team[0],c=spr(m.ln,m.stg,m.stg>0&&m.sv?aspIdx(m):-1,2),cq=c.getContext('2d'),id=cq.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=0,y1=0;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(id[(y*c.width+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}const z=Math.max(x1-x0,y1-y0)+8,d=document.createElement('canvas');d.width=d.height=z;d.getContext('2d').drawImage(c,x0-(z-(x1-x0))/2,y0-(z-(y1-y0))/2,z,z,0,0,z,z);pane.querySelector('.lead').appendChild(d)}catch(e){pane.querySelector('.lead').outerHTML=TIC.soul}}
+    if(s){try{const m=s.team[0],c=spr(m.ln,m.stg,-1,2),cq=c.getContext('2d'),id=cq.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=0,y1=0;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(id[(y*c.width+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}const z=Math.max(x1-x0,y1-y0)+8,d=document.createElement('canvas');d.width=d.height=z;d.getContext('2d').drawImage(c,x0-(z-(x1-x0))/2,y0-(z-(y1-y0))/2,z,z,0,0,z,z);pane.querySelector('.lead').appendChild(d)}catch(e){pane.querySelector('.lead').outerHTML=TIC.soul}}
     on('c',()=>done({act:'continue',s}));on('n',()=>s?sureV(s):done({act:'new'}));on('l',()=>loadV(s))};
   const sureV=s=>{pane.classList.add('sub');pane.innerHTML=`${head('Start a new journey?',`Start again from the very beginning? ${esc(s.name||'Your')}'s saved journey will be erased, here and online.`)}
     ${tb('y','warn',TIC.erase,'Erase and start',"This can't be undone")}${tb('b','',TIC.back,'Back','Keep my journey')}</div>`;on('y',()=>done({act:'new',erase:1}));on('b',()=>menuV(s))};
@@ -3731,7 +3759,7 @@ function title(sp){return new Promise(res=>{const T=$('#ttl'),pane=$('#tpane');i
     on('y',()=>{try{const x=JSON.parse($('#tld').value);if(!x||!x.team||!x.team.length||x.team[0].ln===undefined)throw 0;done({act:'load',s:x})}catch(_){const p=pane.querySelector('.tcard p');p.textContent='That save text is not valid. Copy it again from Menu → Settings → Save data.';p.classList.add('bad')}});on('b',()=>menuV(s))};
   const tap=()=>{if(T.classList.contains('menu'))return;T.classList.add('menu');scn.flare();pane.innerHTML='<div class="tmsg">Gathering soul light...</div>';sp.then(menuV)};
   const key=e=>{if(e.key==='Enter'&&!T.classList.contains('menu'))tap()};document.addEventListener('keydown',key);
-  pane.innerHTML='<button class="tap"><span>Tap to start</span></button>';pane.querySelector('.tap').onclick=tap})}
+  pane.innerHTML='<button class="tap"><i></i><span>Tap to start</span><i></i></button>';pane.querySelector('.tap').onclick=tap})}
 const TIC={
   newg:'<svg viewBox="0 0 32 32"><path d="M16 28V12" stroke="#4a3020" stroke-width="2.2" fill="none"/><path d="M16 14c-6 0-9-4-9-8 5 0 9 3 9 8zM16 18c5 0 9-3 9-8-5 0-9 3-9 8zM16 23c-5 0-8-3-8-6 4 0 8 2 8 6z" fill="#6aa65e" stroke="#2f4a26" stroke-width="1.3"/><circle cx="16" cy="7" r="2.6" fill="#ffd23f" stroke="#7a5a10" stroke-width="1"/></svg>',
   load:'<svg viewBox="0 0 32 32"><path d="M8 7h15a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V9" fill="#f6e6c0" stroke="#4a3020" stroke-width="1.8"/><path d="M5 9a3 3 0 0 1 6 0v3H5z" fill="#e2c88e" stroke="#4a3020" stroke-width="1.6"/><path d="M12 13h10M12 17h10M12 21h6" stroke="#b5502c" stroke-width="1.8"/></svg>',

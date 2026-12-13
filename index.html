@@ -2875,12 +2875,12 @@ const RHY_GR={r:{n:'Resonant',c:'#ffd84a',d:.08,h:6,br:.25,bo:.05},h:{n:'Harmoni
 /* each element's beat: note onsets in beats, beat length in ms, scale degrees (the mode is set in SND.lyre) */
 const RHY_EL={fire:{on:[0,.5,1,2],ms:270,dg:[0,1,2,4]},water:{on:[0,1,2,3],ms:400,dg:[4,2,3,0]},air:{on:[0,.75,1.25,2.25],ms:320,dg:[4,6,5,7]},
   earth:{on:[0,1.5,3,4.5],ms:330,dg:[0,-3,0,-1]},light:{on:[0,1,2,3],ms:320,dg:[0,2,4,7]},shadow:{on:[0,2,2.5,3.75],ms:300,dg:[0,1,-2,3]},none:{on:[0,1,2,3],ms:380,dg:[0,0,4,0]}};
-const rhyMode=()=>{try{return localStorage.getItem('sm_rhy')||'n'}catch(e){return'n'}};
+const rhyMode=()=>{try{const v=localStorage.getItem('sm_rhy')||'n';return v==='a'?'n':v}catch(e){return'n'}};
 const rhyNotes=p=>p>=95?4:p>=70?3:2;
 /* Lyre: plays one phrase. ns = [{t:ms after start the note reaches the ring, dg, auto}], returns grades for the player's notes */
 function lyre(o){return new Promise(res=>{
   const el=o.el||'none',col=el==='none'?'#f4f0ff':EL[el].c,L=$('#lyre'),mode=rhyMode(),bl=o.bond||0;
-  const ds=o.dist||'',k=(mode==='e'?2:1)*(o.wide||1)*(ds==='mi'?.8:ds==='dr'?.85:1),WR=(70+8*bl)*k,WH=(140+8*bl)*k,TRV=1050*(ds==='gu'?.8:ds==='dr'?1.2:1);
+  const ds=o.dist||'',k=(mode==='e'?2:mode==='h'?.6:1)*(o.wide||1)*(ds==='mi'?.8:ds==='dr'?.85:1),WR=(70+8*bl)*k,WH=(140+8*bl)*k,TRV=1050*(ds==='gu'?.8:ds==='dr'?1.2:1);
   const ns=o.ns.map((n,i)=>({...n,i,g:null}));if(ds==='ha'){const pn=ns.filter(n=>!n.auto);if(pn.length>1)pick(pn).hid=1}
   const ARC=u=>{const a=Math.PI*u;return[200+165*Math.cos(a),232-196*Math.sin(a)]};
   L.innerHTML=`<div class="lyh"><b>${esc(o.title||'')}</b><small>${esc(o.sub||'Tap as each note reaches the gold ring')}</small></div>
@@ -2907,7 +2907,7 @@ function lyre(o){return new Promise(res=>{
   const frame=()=>{const now=performance.now()-t0;
     for(const n of ns){const u=.5+(n.t-now)/TRV*.5;if(!n.g){const[x,y]=ARC(Math.max(0,Math.min(1,1-u)));n.e.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);n.e.style.opacity=lyOp(n,u,ds)}
       if(!n.g&&n.auto&&now>=n.t){judge(n,'r')}
-      if(!n.g&&!n.auto&&mode==='a'&&now>=n.t)judge(n,'h');
+      if(!n.g&&!n.auto&&mode==='bot'&&now>=n.t)judge(n,'h');
       if(!n.g&&!n.auto&&now>n.t+WH)judge(n,'o')}
     if(ns.every(n=>n.g)){done=true;off();setTimeout(()=>{ctl('none');res(ns.filter(n=>!n.auto).map(n=>n.g))},330);return}
     raf=requestAnimationFrame(frame)};
@@ -2919,7 +2919,7 @@ function phrase(el,n,{echo=false,speed=1}={}){const P=RHY_EL[el]||RHY_EL.none,ms
   if(echo){const gap=out[n-1].t+ms*2;for(let i=0;i<n;i++)out.push({t:gap+out[i].t,dg:out[i].dg,auto:false})}return out}
 const rhySum=gs=>({r:gs.filter(g=>g==='r').length,h:gs.filter(g=>g==='h').length,all:gs.length&&gs.every(g=>g==='r')});
 /* Soul Harmony: grows from Resonant and Harmonic notes; each bond heart adds 10% */
-function harmGain(gs,a,extra=0){if(!B||B.hz)return 0;const s=rhySum(gs);let g=s.r*6+s.h*3+(s.all&&gs.length>1?10:0)+extra;g=Math.round(g*(1+.1*bondLv(a)));
+function harmGain(gs,a,extra=0){if(!B||B.hz)return 0;const s=rhySum(gs);let g=s.r*6+s.h*3+(s.all&&gs.length>1?10:0)+extra;g=Math.round(g*(1+.1*bondLv(a))*(rhyMode()==='h'?1.25:1));
   const was=B.h||0;B.h=Math.min(100,was+g);harmSet();return B.h>=100&&was<100}
 function harmSet(){const g=document.querySelector('#pp .og');if(!g||!B)return;let c=g.querySelector('.hma');
   if(!c){g.insertAdjacentHTML('beforeend','<image class="hhalo" href="'+ART2.halo+'" x="-4" y="14" width="88" height="88"/><circle class="hma" cx="40" cy="58" r="39.3" fill="none" stroke="#c07aff" stroke-width="2.6" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 40 58)" stroke-linecap="round"/>');c=g.querySelector('.hma')}
@@ -3351,7 +3351,7 @@ function render(){const v=view,T=S.team;let h='';if(!v||v.p!=='mon')monLast='';o
       <button class="opt" id="smus" style="--c:#b48cff"><span class="ic"><svg viewBox="0 0 32 32" fill="#fff6e0" stroke="#2a145a" stroke-width="1.4"><path d="M12 22V8l12-3v14"/><ellipse cx="9" cy="22" rx="4" ry="3"/><ellipse cx="21" cy="19" rx="4" ry="3"/></svg></span><span class="t">Music<small>The soundtrack of Verdance</small></span><span class="sw2 ${SND.get('music')>0?'on':''}"></span></button>
       <button class="opt" id="ssfx" style="--c:#6fdcc0"><span class="ic"><svg viewBox="0 0 32 32" fill="#fff6e0" stroke="#2a145a" stroke-width="1.4"><path d="M6 12h5l7-6v20l-7-6H6z"/><path d="M22 11c2 2 2 8 0 10M25 8c4 4 4 12 0 16" fill="none"/></svg></span><span class="t">Sound effects<small>Taps, hits, chimes and short tunes</small></span><span class="sw2 ${SND.get('sfx')>0?'on':''}"></span></button>
       <button class="opt" id="stxt" style="--c:#ffd23f"><span class="ic"><svg viewBox="0 0 32 32" fill="#fff6e0" stroke="#2a145a" stroke-width="1.4"><rect x="5" y="7" width="22" height="16" rx="3"/><path d="M10 13h12M10 17h8" fill="none"/><path d="M12 23l-2 4 6-4" /></svg></span><span class="t">Text speed<small>How fast words appear. Tap a message to show it all at once.</small></span><span class="sw3">${({40:'Slow',22:'Normal',10:'Fast',0:'Instant'})[twSp()]||'Normal'}</span></button>
-      <button class="opt" id="srhy" style="--c:#c07aff"><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#2a145a" stroke-width="1.6"><path d="M8 26C4 18 6 8 12 5M24 26c4-8 2-18-4-21" stroke-width="2.4" stroke="#fff6e0"/><path d="M8 26C4 18 6 8 12 5M24 26c4-8 2-18-4-21"/><path d="M10 9h12M13 9v15M16 9v15M19 9v15M9 25h14"/></svg></span><span class="t">Lyre timing<small>Normal, Easy (wider timing) or Auto (notes play themselves as Harmonic)</small></span><span class="sw3">${({n:'Normal',e:'Easy',a:'Auto'})[rhyMode()]||'Normal'}</span></button>
+      <button class="opt" id="srhy" style="--c:#c07aff"><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#2a145a" stroke-width="1.6"><path d="M8 26C4 18 6 8 12 5M24 26c4-8 2-18-4-21" stroke-width="2.4" stroke="#fff6e0"/><path d="M8 26C4 18 6 8 12 5M24 26c4-8 2-18-4-21"/><path d="M10 9h12M13 9v15M16 9v15M19 9v15M9 25h14"/></svg></span><span class="t">Lyre timing<small>Normal, Easy (wider timing) or Hard (tighter timing, Soul Harmony fills faster)</small></span><span class="sw3">${({n:'Normal',e:'Easy',h:'Hard'})[rhyMode()]||'Normal'}</span></button>
       <button class="opt" id="hd2d" style="--c:#e8c27a"><span class="ic">${IC.dio}</span><span class="t">Diorama view<small>${typeof THREE==='undefined'||hdFail?'3D map not available on this device':'3D map with light and depth. Turn off if your phone runs slow.'}</small></span><span class="sw2 ${HD_ON?'on':''}"></span></button>
       <div class="sep"></div>
       <button class="opt" data-go="save" style="--c:#6fdcc0"><span class="ic">${IC.save}</span><span class="t">Save data<small>Save now, or load a backup</small></span><span>›</span></button>
@@ -3535,7 +3535,7 @@ function render(){const v=view,T=S.team;let h='';if(!v||v.p!=='mon')monLast='';o
   on('#load',e=>{try{const x=JSON.parse($('#savetxt').value);if(!x||!x.team||!x.team.length||x.team[0].ln===undefined)throw 0;
       if(!x.xpv)migrateXp(x);S=Object.assign(fresh(),x);setMap(S.map);save();hud();tmsg='Save loaded.';view={p:'menu'};render()}catch(_){e.textContent='That save text is not valid'}});
   on('#mini',()=>{S.mini=S.mini===false;save();render()});
-  on('#smus',()=>{SND.set('music',SND.get('music')>0?0:.55);render()});on('#srhy',()=>{const o=['n','e','a'],i=o.indexOf(rhyMode());try{localStorage.setItem('sm_rhy',o[(i+1)%3])}catch(e){}render()});on('#stxt',()=>{const o=[40,22,10,0],i=o.indexOf(twSp());try{localStorage.setItem('sm_txt',String(o[(i+1)%o.length]))}catch(e){}render()});on('#ssfx',()=>{SND.set('sfx',SND.get('sfx')>0?0:.7);render()});
+  on('#smus',()=>{SND.set('music',SND.get('music')>0?0:.55);render()});on('#srhy',()=>{const o=['n','e','h'],i=o.indexOf(rhyMode());try{localStorage.setItem('sm_rhy',o[(i+1)%3])}catch(e){}render()});on('#stxt',()=>{const o=[40,22,10,0],i=o.indexOf(twSp());try{localStorage.setItem('sm_txt',String(o[(i+1)%o.length]))}catch(e){}render()});on('#ssfx',()=>{SND.set('sfx',SND.get('sfx')>0?0:.7);render()});
   on('#hd2d',()=>{HD_ON=!HD_ON;try{localStorage.setItem('sm_hd2d',HD_ON?'1':'0')}catch(e){}if(!HD_ON)hdHide();render()});
   on('#copy',async e=>{const ta=$('#savetxt');ta.focus();ta.select();let done=false;try{await navigator.clipboard.writeText(ta.value);done=true}catch(_){try{done=document.execCommand('copy')}catch(__){}}
     e.textContent=done?'Copied!':'Select the text and copy it';});

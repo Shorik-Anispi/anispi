@@ -621,6 +621,14 @@ h1 span{color:var(--b)}
 /* dialogue portraits: a bronze medallion above the scroll when a known character speaks */
 #msg .por{position:absolute;left:16px;bottom:calc(100% - 10px);width:clamp(62px,21%,96px);aspect-ratio:1;border-radius:50%;border:3px solid #c8963e;box-shadow:0 0 0 2.5px #1a1230,0 4px 10px #0006;background:#f6efe2;object-fit:cover;pointer-events:none;z-index:2}
 #msg.cine .por{display:none}
+/* dialogue v2: speaker name plate, narration in italics, portrait pops in when the speaker changes */
+#msg .spk{position:absolute;left:22px;top:-24px;z-index:3;padding:2px 10px 3px;font-size:.92em;line-height:1.1;letter-spacing:.04em;color:#fff4d6;background:linear-gradient(#c8663a,#8a3a1e);border:2px solid #1a1230;border-radius:4px;box-shadow:inset 0 1px 0 #f0a070,0 2px 0 #1a123066;text-shadow:0 1px 0 #4a1a0a;white-space:nowrap}
+#msg.hp .spk{left:calc(clamp(62px,21%,96px) + 26px)}
+#msg .tx.nar{font-style:italic;color:#5a3c22}
+#msg.cine .spk{display:none}
+#msg .por.pop{animation:porpop .28s ease-out}
+@keyframes porpop{0%{transform:scale(.7);opacity:.2}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+
 
 /* ---- menus v2 (8 Dec): panels float over the game, which stays visible behind ---- */
 #ovl.nv{background:radial-gradient(ellipse at 50% 42%,#1a123040,#0b0620c8 75%);-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 12px;font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
@@ -1646,7 +1654,7 @@ const VIL={
   {name:'Pell',x:16,y:9,kid:1,fem:1,pal:{h:'#ffd23f',r:'#e8467c'},lines:['Are you going up the ridge? I heard there\'s an epic Anispi up there!','I\'m going to be a Breeder when I grow up.'],post:['A Solcub lives up on Highcrag! Its mane glows like the sun. Will you find it for me? Just to see?']},
   {name:'Granny Wil',x:22,y:6,fem:1,pal:{h:'#eef0ff',r:'#8456e0'},lines:['The ranger won\'t let anyone onto Highcrag without a Sigil. Quite right too.','Sit a while, dear. Your Anispi looks tired.'],post:['Past the ridge there\'s a grove where the sun pools like honey. My grandmother saw a Lumipup there, once.']}]};
 let vill=[];
-function setMap(id){vill=(VIL[id]||[]).map(v=>({...v,hx:v.x,hy:v.y,cd:40+Math.floor(Math.random()*120),dx:0,dy:0,t:0}));try{if(S){S.seenMap=S.seenMap||{};S.seenMap[id]=1}}catch(e){}const M=MAPS[id];ROOM=M.room?M:null;MAP=M.rows.map(r=>(r+M.edge.repeat(30)).slice(0,30));MH=MAP.length;npcPos=[];MAP.forEach((row,y)=>[...row].forEach((c,x)=>{if(NPC[c])npcPos.push({x,y,c})}));
+function setMap(id){vill=(VIL[id]||[]).filter(v=>{try{return!v.when||!S||v.when()}catch(e){return true}}).map(v=>({...v,hx:v.x,hy:v.y,cd:40+Math.floor(Math.random()*120),dx:0,dy:0,t:0}));try{if(S){S.seenMap=S.seenMap||{};S.seenMap[id]=1}}catch(e){}const M=MAPS[id];ROOM=M.room?M:null;MAP=M.rows.map(r=>(r+M.edge.repeat(30)).slice(0,30));MH=MAP.length;npcPos=[];MAP.forEach((row,y)=>[...row].forEach((c,x)=>{if(NPC[c])npcPos.push({x,y,c})}));
   try{if(S&&S.map===id&&!WALK.includes(tileAt(S.x,S.y)))for(let r=1,ok=0;r<8&&!ok;r++)for(let dy=-r;dy<=r&&!ok;dy++)for(let dx=-r;dx<=r&&!ok;dx++)if(WALK.includes(tileAt(S.x+dx,S.y+dy))){S.x+=dx;S.y+=dy;ok=1}}catch(e){}}
 const WALK='.,=S:FK_re';
 const tileAt=(x,y)=>(y<0||y>=MH||x<0||x>=MW)?'T':(MAP[y][x]||'T');
@@ -1734,8 +1742,8 @@ for(const k in ROOMS){const R=ROOMS[k];R.room=1;R.edge='#';R.rw=R.rw||10;R.exits
 
 /* "!" over people with something new to say */
 const BANG=mk(p=>{p(4,0,8,11,'#2a145a');p(5,1,6,9,'#fff6e0');p(7,2,2,4,'#8448d8');p(7,7,2,2,'#8448d8');p(6,11,4,1,'#2a145a');p(7,12,2,1,'#2a145a')});
-const tkOf=n=>(S.tk||{})[n]||0,tkStage=()=>S.badges.length?2:1;
-function hasNew(v){if(!S||!S.team.length||v.act)return false;if(v.gift)return!S.beat['g_'+v.name];if(!v.lines||!v.lines.length)return false;return tkOf(v.name)<(v.post?tkStage():1)}
+const tkOf=n=>{tkMig();return(S.tk||{})[n]||0},tkStage=()=>DSTAGE();
+function hasNew(v){if(!S||!S.team.length||v.act)return false;if((STORY[v.name]||[]).some(x=>!S.beat[x.f]&&x.ok()))return true;if(v.gift&&!S.beat['g_'+v.name])return true;if(!v.lines||!v.lines.length)return false;return tkOf(v.name)<vStage(v)}
 function npcNew(c){const n=NPC[c];if(!S||!S.team.length)return false;if(n.key==='wren')return!S.beat.wren;if(n.key==='pip')return!S.beat.pip||(typeof pipLadder==='function'&&pipLadder());if(n.key==='orin')return!S.beat.orin&&!!S.beat.pip;return false}
 
 /* ---------- Chapter 1 additions (story script 4.1), Pell's Solcub, Pip's Ladder, the chapter card ---------- */
@@ -1877,11 +1885,6 @@ function roomUse(t,x,y){const R=ROOM;
     const nm2={herb:'Wakeleaf',charm:'Bond Charm',fruit:'Soul Fruit'}[I.k];say(I.t).then(()=>say(`You found a ${nm2}!`)).then(endTalk);return 1}
   const L=(R.look||{})[t]||(LOOK0[t]&&[LOOK0[t]]);if(L){busy=true;say(pick(L)).then(endTalk);return 1}
   return 0}
-function villTalk(vv){busy=true;held=null;padOn();if(!vv.act&&S.team.length){S.tk=S.tk||{};S.tk[vv.name]=tkStage()}
-  if(vv.act==='center'){busy=false;center();return}if(vv.act==='market'){busy=false;market();return}
-  (async()=>{const sto=(STORY[vv.name]||[]).find(x=>!S.beat[x.f]&&x.ok());if(sto){S.beat[sto.f]=1;for(const l of sto.say)await say(l);if(sto.then)await sto.then();endTalk();return}
-    if(vv.gift&&!S.beat['g_'+vv.name]){S.beat['g_'+vv.name]=1;const G=vv.gift;if(G.k==='fruit')S.fruit+=G.n;else inv()[G.k]=(inv()[G.k]||0)+G.n;gotMark();await say(G.t);await say(G.k==='fruit'?`You received ${G.n} Soul Fruit!`:`You received a ${G.k==='charm'?'Bond Charm':'Wakeleaf'}!`)}
-    else await say(`${vv.name}: ${pick(!S.team.length&&vv.pre?vv.pre:S.badges.length&&vv.post?[...vv.post,...vv.post,...vv.lines]:vv.lines)}`);endTalk()})()}
 try{Object.defineProperty(window,'GS',{get:()=>S,configurable:true})}catch(e){}
 try{Object.defineProperty(window,'GV',{get:()=>vill,configurable:true})}catch(e){}
 
@@ -2065,7 +2068,7 @@ const carLv=x=>Math.min(50,1+Math.floor(Math.sqrt((x||0)/8)));
 const sbMax=()=>lim().sb+(pas('binder',2)?1:0);
 const main=()=>S.team.slice(0,3);
 /* the next step of the journey, read from what you have done so far (nothing extra is saved) */
-const goal=()=>{if(!S)return'';if(S.pre)return'Go to the Soul Center, across the road to the west of home, for your Resonance Rite.';const b=S.beat,n=S.badges.length,top=Math.max(0,...S.team.slice(0,3).map(m=>m.lv));
+const goal0=()=>{if(!S)return'';if(S.pre)return'Go to the Soul Center, across the road to the west of home, for your Resonance Rite.';const b=S.beat,n=S.badges.length,top=Math.max(0,...S.team.slice(0,3).map(m=>m.lv));
   if(!b.wren)return'Visit Researcher Wren in the plaza, in the middle of Mossford.';
   if(!b.pip)return'Head west to Whisperwood. Trainer Pip is training in the clearing there.';
   if(!n&&!(S.seenMap||{}).aeolia)return'Take the windy path north out of Whisperwood to Aeolia, home of the Gale Sigil Shrine. Train your team in the grass on the way.';
@@ -2094,7 +2097,7 @@ function rivalTeam(b){const t=[mon(S.rv.ln2,11+b*9),mon(S.rv.ln,13+b*9)];if(b>=2
 function veilTeam(b){const V=S.veil,t=[mon(V.ln2,12+b*9),mon(V.ln,13+b*9)];if(b>=2)t.unshift(mon(17,12+b*8));return t}
 async function rivalEvent(){const b=S.badges.length,R=S.rv,key='r'+b;busy=true;held=null;padOn();cut={pal:RIV.pal,fem:R.fem,x:S.x,y:S.y-1};
   await say(`${R.name}: ${S.name}! Wait up!`);
-  if(b===0){await say(`${R.name}: Phew, I ran all the way here! Remember our first battle outside the Soul Center? I've trained every day since.`);await say(`${R.name}: You're about to face Master Orin? Not before we see whose bond is stronger now!`)}
+  if(b===0){await say(`${R.name}: Phew, I ran all the way here! Remember our first battle outside the Soul Center? I've trained every day since.`);await say(`${R.name}: You're about to face Master Orin? Not before we see whose bond is stronger now!`);await dlgRivalB0(R)}
   else await say(`${R.name}: Another milestone ahead, another rematch. I've been getting stronger too!`);
   await battle(rivalTeam(b),{key,name:R.name,friendly:1,
     win:[`${R.name}: Argh, you got me this time!`,`${R.name}: Fine. Go show the Soul Master what you've got. I'll be right behind you.`],
@@ -2103,7 +2106,7 @@ async function rivalIntro(){const R=S.rv;busy=true;const met=cut&&cut.mon!==unde
   if(met){cut.up=0;await say(`${R.name}: ${S.name}! My ${LN[R.ln].ns[0]} and your ${LN[S.team[0].ln].ns[0]}, both brand new. You know what that means!`)}
   else{await say(`???: Hey! ${S.name}! Wait up!`);
   await say(`${R.name}: I'm ${R.name}. I took the Rite right after you. Look, my partner is a ${LN[R.ln].ns[0]}!`)}
-  await say(`${R.name}: Neither of us has ever had a real battle. Let's try one, right here!`);
+  await say(`${R.name}: Neither of us has ever had a real battle. Let's try one, right here!`);await dlgRivalIntro(R);
   await say('Warden Hesk: Fine. But I\'m talking you both through it, and nobody breaks anything in my hall.');
   if(!S.beat.lyreg)await lyreGift(R);
   await battle([mon(R.ln,5)],{key:'rt',name:R.name,friendly:1,tut:1,
@@ -2115,11 +2118,263 @@ const TAL=R=>['Warden Hesk: Before you two run off. One each.','You received a S
   'Warden Hesk: A Soul Talisman. Each time you bond with an Anispi, it gathers a wisp of that Anispi\'s soul and keeps it safe inside.','Warden Hesk: The wisp becomes its soul record: what it is, where it lives and how it grows. Open the Talisman any time to read it.',`${R.name}: Race you to fill it!`];
 async function veilEvent(){const b=S.badges.length,V=S.veil,key='v'+b;busy=true;held=null;padOn();cut={pal:VEIL.pal,fem:V.fem,x:S.x,y:S.y-1};
   if(!S.beat.vmet){await say('???: Stop right there. This path is closed.');await say(`${V.name}: I'm ${V.name} of the Iron Veil. We believe Anispi are tools to be used, not friends to be coddled.`);
-    await say(`${V.name}: The Gale Sigil should go to someone who'll use it properly. Not a kid who opened a Soul Space last week.`);S.beat.vmet=1}
+    await say(`${V.name}: The Gale Sigil should go to someone who'll use it properly. Not a kid who opened a Soul Space last week.`);await dlgVeil(V);S.beat.vmet=1}
   else await say(`${V.name}: You again. The Iron Veil doesn't give up that easily.`);
   await say(`${V.name}: Turn back, or I'll make you.`);
   await battle(veilTeam(b),{key,name:V.name,win:b===0?[`${V.name}: ...Lucky. The Iron Veil doesn't forget faces, ${S.name}.`,`${V.name}: Do you even know what a Sigil is for? Only someone who holds one can find the way into the sacred places, where the Rite Anispi run free.`,`${V.name}: Six Epics, waiting for someone strong enough to put them to work. The Veil means to be that someone.`,`${V.name}: Go on, then. Win your shiny Sigil. We'll meet again.`]:[`${V.name}: ...Lucky. The Iron Veil doesn't forget faces, ${S.name}.`,`${V.name}: Go on, then. We'll meet again.`]});
   if(b===0&&S.beat[key]&&!S.beat.vcollar){held=null;padOn();await veilCollar();endTalk()}cut=null}
+/* ---------- dialogue v2 (15 Dec 2026): a story that builds like a crescendo ----------
+   Stage 0 before the Rite, 1 with a partner, 2 after Trainer Pip, 3 with the Gale Sigil, 4 after both sacred places (Chapter 1 done).
+   Stage 1 keeps talk simple: one line each, a single easy choice now and then. From stage 2 people have topics to ask about,
+   from stage 3 side stories and surprises start, and the lines grow darker and more personal as the Iron Veil closes in. */
+const DSTAGE=()=>!S||!S.team.length?0:S.beat.ch1?4:S.badges.length?3:S.beat.pip?2:1;
+const dNight=()=>{const h=new Date().getHours();return h>=21||h<5};
+function tkMig(){if(S&&!S.tkv){if(S.tk)for(const k in S.tk)if(S.tk[k]>=2)S.tk[k]=3;S.tkv=2}}
+/* the newest set of lines a villager has for the stage you are at */
+function vStage(v){const st=DSTAGE();if(!v.say)return v.post&&st>=3?3:1;let k=0;for(const s in v.say)if(+s>=1&&+s<=st&&+s>k)k=+s;return k}
+function vPool(v){const st=DSTAGE();if(!st)return v.pre||(v.say&&v.say[0])||v.lines;
+  if(!v.say)return st>=3&&v.post?[...v.post,...v.post,...v.lines]:v.lines;const k=vStage(v);return[...(v.say[k]||v.lines),...(v.extra?v.extra()||[]:[])]}
+/* lines are written without the speaker; a leading * marks narration */
+const dFmt=(v,l)=>typeof l==='function'?l():l[0]==='*'?l.slice(1):/^[^:]{2,24}: /.test(l)&&spkKnown(l.split(':')[0])?l:`${v.pfx||v.name}: ${l}`;
+function refreshVill(){vill=vill.filter(v=>!v.when||v.when())}
+
+/* ----- the player's own voice: a prompt with your portrait, then a short choice ----- */
+async function talkBack(o,q){show(`${S.name}: ~${q||'What do you say?'}`,false);
+  const c=await choose(o.map((x,i)=>({t:x.t,s:x.s,v:i,c:x.c||'#ffd9a0'})));const x=o[c];if(x.f)x.f();for(const l of x.r||[])await say(typeof l==='function'?l():l);return c}
+
+/* ----- gifts ----- */
+async function dGift(G){if(G.k==='fruit')S.fruit+=G.n;else if(G.k==='coins')S.coins=(S.coins||0)+G.n;else inv()[G.k]=(inv()[G.k]||0)+G.n;gotMark();hud();
+  if(G.t)await say(G.t);const nn={herb:'Wakeleaf',charm:'Bond Charm'}[G.k];
+  await say(G.k==='fruit'?`You received ${G.n} Soul Fruit!`:G.k==='coins'?`You received ${G.n} Soul Coins! ◎ ${S.coins}`:`You received ${G.n>1?G.n+' '+nn+'s':'a '+nn}!`)}
+
+/* ----- showing your partner off: what people say depends on its element and who they are ----- */
+const DSHOW={fire:{kid:"{m} is so warm! Can it toast bread? Can it toast ME? ...Not too much.",ad:"{m}, is it? Keep it away from the thatch and it'll be welcome anywhere."},
+  water:{kid:"{m} splashed me! Do it again! Again!",ad:"{m} has a calm look. Water partners keep you steady when everything else isn't."},
+  earth:{kid:"I pushed {m} as hard as I could and it didn't even move. Not even a bit!",ad:"{m}. Earth partners are slow to trust and slow to leave. The best kind."},
+  air:{kid:"{m} made my hair stand straight up! Do it again!",ad:"{m} won't sit still, will it? Air partners keep you on your toes."},
+  light:{kid:"{m} is glowing! Can it be my night-light? Just for one night?",ad:"{m} brightens the whole street. Even Warden Hesk would smile. Almost."},
+  shadow:{kid:"Where did {m} go? ...AAH! It was behind me! Do it again!",ad:"{m} keeps to your shadow. Shy partners are often the most loyal."}};
+function showLine(v,m){if(v.show)return v.show.replace(/\{m\}/g,nm(m));const e=tp(m)[0],L=DSHOW[e]||DSHOW.fire;return(v.kid?L.kid:L.ad).replace(/\{m\}/g,nm(m))}
+
+/* ----- a conversation: topics to ask about (from stage 2), showing your partner, goodbye ----- */
+async function chat(v){const all=v.ask||[],T=all.map((a,i)=>({...a,i})).filter(a=>DSTAGE()>=(a.s||0));S.chat=S.chat||{};S.shown=S.shown||{};
+  const m=S.team[0],key=v.name;
+  while(true){const done=S.chat[key]||0,left=T.filter(a=>!(done>>a.i&1)),canShow=m&&!v.noshow&&!S.shown[key];
+    if(!left.length&&!canShow)return;
+    if(!S.beat.chatTip){S.beat.chatTip=1;await say('*People have more to say now. Ask about something, show them your partner, or say goodbye.')}
+    const o=left.map(a=>({t:a.q,v:'q'+a.i,c:'#ffd9a0'}));if(canShow)o.push({t:`Show ${nm(m)}`,v:'show',c:'#c3a6ff'});o.push({t:'Goodbye',v:'x',c:'#a9a4d6'});
+    show(`${S.name}: ~What do you say?`,false);const c=await choose(o);if(c==='x')return;
+    if(c==='show'){S.shown[key]=1;await say(dFmt(v,showLine(v,m)));const up=bondUp(m,2);await say(`${nm(m)} looks pleased with the attention.`+(up?` Bond rose to ${bondLv(m)}!`:''));continue}
+    const a=T.find(x=>'q'+x.i===c);S.chat[key]=done|(1<<a.i);for(const l of a.a)await say(dFmt(v,l));
+    if(a.f)await a.f();
+    if(v.fg&&!S.beat['fg_'+key]&&all.every((_,i)=>S.chat[key]>>i&1)){S.beat['fg_'+key]=1;await dGift({...v.fg,t:dFmt(v,v.fg.t)})}}}
+
+function villTalk(vv){busy=true;held=null;padOn();tkMig();
+  if(vv.act==='center'){busy=false;center();return}if(vv.act==='market'){busy=false;market();return}
+  (async()=>{const sto=(STORY[vv.name]||[]).find(x=>!S.beat[x.f]&&x.ok());
+    if(sto){S.beat[sto.f]=1;for(const l of sto.say)await say(typeof l==='function'?l():l);if(sto.then)await sto.then();if(vv.when)refreshVill();endTalk();return}
+    if(vv.gift&&!S.beat['g_'+vv.name]){S.beat['g_'+vv.name]=1;const G=vv.gift;if(G.k==='fruit')S.fruit+=G.n;else inv()[G.k]=(inv()[G.k]||0)+G.n;gotMark();await say(G.t);await say(G.k==='fruit'?`You received ${G.n} Soul Fruit!`:`You received a ${G.k==='charm'?'Bond Charm':'Wakeleaf'}!`);endTalk();return}
+    const st=DSTAGE(),ks=vStage(vv),pool=vPool(vv),news=st>0&&tkOf(vv.name)<ks;
+    const line=news?pool[0]:pick(dNight()&&vv.night&&Math.random()<.5?vv.night:pool);
+    if(st>0){S.tk=S.tk||{};S.tk[vv.name]=Math.max(tkOf(vv.name),ks)}
+    await say(dFmt(vv,line));
+    if(st>=2)await chat(vv);endTalk()})()}
+
+/* ----- who is speaking: a name plate and a portrait for everyone ----- */
+const DSPK={'Veil Scout':{pal:{h:'#2a2440',r:'#5a5670',b:'#22203a'}},'Path Warden Ilos':{pal:{h:'#3a2a1e',r:'#4f7a3a',b:'#2a3a1e'}},'Ranger Tomas':{pal:{h:'#5a2e1a',r:'#4f7a3a',b:'#2a3a1e'}}};
+const D_GEM={Hesk:'hesk',Wren:'wren',Orin:'orin',Pip:'pip'};
+function vFind(n){for(const k in VIL){const v=VIL[k].find(v=>v.name===n);if(v)return v}return DSPK[n]||null}
+function spkKnown(n){if(!n)return false;if(S&&(n===S.name||(S.rv&&n===S.rv.name)||(S.veil&&n===S.veil.name)))return true;
+  return n==='???'||/^(Warden Hesk|Wren|Researcher Wren|Orin|Master Orin|Pip|Trainer Pip|Mum)$/.test(n)||!!vFind(n)}
+function spkOf(t){if(msg.classList.contains('cine'))return null;const m=/^([^:]{2,24}):\s/.exec(t||'');if(!m||!spkKnown(m[1]))return null;return{n:m[1],body:t.slice(m[0].length)}}
+const dPorC={};
+function dPor(n){if(!S)return null;if(n===S.name&&!vFind(n))return POR['hero_'+(S.fem?'girl':'boy')+(((S.look&&S.look.h)|0)%5)];
+  for(const k in D_GEM)if(n.includes(k))return POR[D_GEM[k]];
+  if(S.rv&&n===S.rv.name)return S.rv.fem?POR.rival_f:POR.rival_m;if(S.veil&&n===S.veil.name)return S.veil.fem?POR.veil_f:POR.veil_m;
+  const v=vFind(n);if(!v||!v.pal)return null;if(dPorC[n])return dPorC[n];
+  /* a bust cut from the villager's own figure, on a soft disc in their robe colour */
+  const f=person(v.pal,0,v.fem,v.kid),c=document.createElement('canvas');c.width=c.height=96;const q=c.getContext('2d');q.imageSmoothingEnabled=false;
+  const r=v.pal.r||'#c4643a',g=q.createRadialGradient(48,40,6,48,48,60);g.addColorStop(0,'#fff8ea');g.addColorStop(1,hexMix(r,'#f6efe2',.55));q.fillStyle=g;q.fillRect(0,0,96,96);
+  const w=f.width,h=f.height,sw=w*.62,sx=(w-sw)/2,sy=v.kid?h*.2:h*.04;q.drawImage(f,sx,sy,sw,sw,0,4,96,96);
+  const u=c.toDataURL();if(f.width>=80)dPorC[n]=u;return u}
+
+/* ----- story stages for the village ----- */
+const DV={
+ 'Gardener Elsa':{say:{1:["Morning! My Glimmerkit keeps eating my flowers.","Tall grass grows thick round here. Watch your step!","A Rite partner! Keep it out of my tulip bed and we'll get along fine."],
+   2:["Beat young Pip, did you? He came past sulking and trod on my marigolds. Twice.","Off to Aeolia? Take a scarf. The wind up there steals hats, and pride."],
+   3:["Is that the Gale Sigil? My, you grew up fast. Mind my flowers on your way out!","Grey cloaks asked me the way to Whisperwood. I sent them the long way round. Through the nettles."],
+   4:["Both sacred places, and you still remember to wipe your feet. Your mum raised you right.","My Glimmerkit won't go near the north grass since the grey cloaks came through. Animals know things."]},
+  night:["Out this late? The moonflowers only open now. Look, but don't pick."],
+  ask:[{q:'Why does your Glimmerkit eat flowers?',a:["Glimmerkit drink the light that flowers soak up all day. Petals are sunshine, to them.","So I plant marigolds by the wall for it. Those are its. The tulips are MINE."]},
+   {q:'Any tips for the tall grass?',a:["Watch for grass that rustles when there's no wind. Something is hiding in it.","Step in and it will come out to meet you. Whether it's friendly is another matter."]}],
+  fg:{k:'herb',n:1,t:"You listen better than my Glimmerkit. Here, a Wakeleaf from my garden. It brings a fainted Anispi round."}},
+ 'Milo':{say:{1:["When I turn 14 I'm going to bond with a dragon! ...Are there dragons?","Race you to the spring!","Did the Rite hurt? Tess says it hurts. Tess says lots of things."],
+   2:["You beat Pip? Pip's the best in Whisperwood! Well. He WAS."],
+   3:["You beat Master Orin?! When I'm 14 I'm going to beat YOU."],
+   4:["Mum says the sacred places are just stories. I told her you went there. She said eat your greens."]},
+  extra:()=>S.beat.tessq===2?["I'm not scared of the wood any more. ...I'm a bit scared of the wood.","Tess won't say what she saw. She just hugs her knees and looks at the trees."]:[],
+  ask:[{q:'Are there really dragons?',a:["Old Bram says there's a drake on the Iron Veil's flag. A real one, somewhere far away.","When I'm fourteen I'm going to find it and be its friend. Bram says that's a terrible idea. So it's a good one."]},
+   {q:'Who wins your races?',a:["Me! Mostly. Tess cheats. She starts on two.","Nonna's Puddlepaw used to race me. Now it just sleeps by the fire. Old Anispi get to do that."]}]},
+ 'Tess':{when:()=>S.beat.tessq!==1,say:{1:["You have an Anispi? Lucky! I have to wait two more years.","Shh, I'm hiding from my brother."],
+   2:["Seven hundred and three days until my Rite. I counted. Twice."],
+   3:["Can I hold your Sigil? Just for a second? ...Please?"],
+   4:["Did the Rite Anispi in the sacred places look at you? Anispi can't talk. But did they say anything?"]},
+  extra:()=>S.beat.tessq===2?["The Duskmouse had eyes like it was sorry. For what? It didn't do anything.",S.beat.tessKept?"You kept my secret. I won't forget that. Ever.":"Milo still won't let me out of his sight. It's SO annoying. ...It's a bit nice."]:[],
+  ask:[{q:'Which element do you hope for?',a:["Shadow. Then I can hide from Milo forever and he'll never, ever find me.","Or light, so I can find HIM when he hides. I haven't decided."]},
+   {q:'Why hide from Milo?',a:["He wants me to be the dragon in his game. I'm always the dragon.","Dragons never get to win. That's the rule. I didn't make the rule."]}],
+  fg:{k:'fruit',n:1,t:"I saved this Soul Fruit for my Rite. But that's ages away. Your partner can have it. Tell it it's from Tess."}},
+ 'Traveller Ines':{say:{1:["The east road leads to Brookend, then on to Highcrag Ridge.","Whisperwood is west. A path climbs north out of it to Aeolia, where Master Orin keeps the Gale Sigil Shrine."],
+   2:["Pip let you pass? Then the path north to Aeolia is open. Follow the wind, you can't miss it."],
+   3:["With a Sigil, the ranger at Brookend will let you up the ridge. Wrap up warm, the wind bites."],
+   4:["I'm heading south to Halcyra soon. Ships, salt and the best grilled fish in Verdance.","Funny. Every inn I stop at, someone in grey is asking about old ruins. They pay well for maps."]},
+  ask:[{q:'Where have you travelled?',a:["Wherever the roads go. Halcyra by the sea, Petraia in the marble hills, Pyrrhos where the forges never sleep.","Each city has a Soul Master and a Sigil Shrine. Five in all. Most people never see more than one."]},
+   {q:'What lies past Highcrag Ridge?',a:["A grove where the sunlight pools like honey. Helion Grove, the old folk call it.","I tried to walk in once. The light turned me round, gently, like a hand on my shoulder. You need a Sigil."]}],
+  fg:{k:'charm',n:1,t:"Here, a Bond Charm I picked up in Halcyra. Every wanderer should carry one. So should you."}},
+ 'Porter Dunn':{say:{1:["Busy day. Offerings for the Sigil Shrine.","Master Orin likes his tea strong. Very strong."],
+   3:["Orin asked for extra tea today. Says you gave him a proper workout!"],
+   4:["Orin took his tea and just sat there, looking north. Didn't drink it. Never seen that before."]},
+  ask:[{q:"How strong is Orin's tea?",a:["I carried a pot up once and the spoon stood up by itself.","He says strong tea keeps the mind like the wind, clear and quick. I say it keeps the mind awake till next week."]},
+   {q:'What are the offerings for?',a:["Oil for the braziers, honey cakes for the shrine Anispi, paper for the challengers' names.","Orin writes down every challenger, win or lose. Yours too, I expect."]}],
+  fg:{k:'fruit',n:1,t:"Here, a Soul Fruit from the offering cart. Orin won't miss one. Probably."}},
+ 'Old Bram':{say:{1:["Master Orin was a scruffy kid once, you know. Like you.","The braziers at the shrine burn violet. Soul light, they say. They never go out."],
+   3:["A Sigil holder from Mossford. The Iron Veil skulking about. Feels like the old stories are waking up."],
+   4:["Both sacred places. Aelia walked them too, the tales say. Before the Seal was broken.","I've told these stories for fifty years. Lately I'm not sure I've been telling the ending right."]},
+  ask:[{q:'Tell me about Aelia.',a:["A shepherd girl who found a fox of living flame, hurt, near the heart of the world.","She shared a Soul Fruit with it, and their hearts touched. The first soul bond. Every bond since is an echo of hers."]},
+   {q:'Why does the Rite happen at fourteen?',a:["The Three hear every child, they say. At fourteen, one of their kin hears back.","Before that your soul is still settling. Like tea. Orin would tell you not to drink it too early."]},
+   {q:'Who are the Iron Veil?',s:3,a:["Folk who think Anispi are storms to be chained, not souls to be met.","Their Magister is a calm man, they say. Calm men with iron in their hands worry me more than angry ones."]}],
+  fg:{k:'herb',n:1,t:"You've the patience of a good listener. Rare at your age. Take this Wakeleaf. It's all I own that isn't a story."}},
+ 'Kite-maker Nysa':{say:{1:["Welcome to Aeolia, the windiest town in Verdance. My kites never come down.","Air Anispi ride the gusts over the shrine. The grass just south of it is calmer, and other kinds gather there."],
+   3:["The Gale Sigil! The wind up here will know your name now."],
+   4:["My kites saw you crossing Highcrag. A little dot on the ridge, waving at nobody. Yes, I saw that.","A kite came down yesterday. First time in years. The air Anispi have gone quiet. Something's coming."]},
+  ask:[{q:'How do your kites stay up?',a:["Air Anispi. They love playing in the strings. I just tie the knots and let them have fun.","If a kite ever comes down, it means they're bored. Or frightened. I make a new pattern and up it goes."]},
+   {q:'Where do air Anispi live?',a:["Everywhere the wind goes, which is everywhere. Most nest on the cliffs above the shrine.","The calm grass south of the shrine draws other kinds, fire and shadow mostly. Handy, if you're facing Orin."]}],
+  fg:{k:'charm',n:1,t:"Here, a Bond Charm tied with kite string. Lucky, I promise."}},
+ 'Lio':{say:{1:["I watched a battle in the shrine once. The whole arena shook!","Healer Daphne looks after everyone at our Soul Center. She's much nicer than the warden in Mossford. Don't tell him I said that."],
+   3:["You beat Master Orin? Can I touch the Sigil? ...It's warm!"],
+   4:["Is it true you saw a Rite Anispi in the wild? Was it big? Was it fluffy? Was it big AND fluffy?"]},
+  ask:[{q:'What was the battle like?',a:["Master Orin's Anispi made the wind spin round and round, and the challenger's hat flew right out of the shrine!","I found it later on the roof. I still have it. Don't tell anyone."]},
+   {q:'Is the Mossford warden that bad?',a:["He told me off for running in his Soul Center. I wasn't running. I was walking fast.","Healer Daphne says he's kind underneath. Very, very far underneath."]}]},
+ 'Farmer Joss':{say:{1:["Welcome to Brookend. Not much here but good water and quiet.","The fountain never runs dry. My Puddlepaw sees to that."],
+   3:["Grey cloaks went up the ridge path last week. The ranger turned them back. Iron Veil, folk say."],
+   4:["The grey cloaks haven't come back. Folk say a kid from Mossford chased them off. Funny, that."]},
+  ask:[{q:'Tell me about Brookend.',a:["Twelve houses, one fountain, more ducks than people.","Quiet suits us. Though since the grey cloaks came, the ducks have been jumpy. So have I."]},
+   {q:'What did the grey cloaks want?',s:3,a:["Asked about the ridge path, and whether the sun ever pools up there. Odd way to put it.","Paid in good coin, too. That's what worried me. Folk with plans pay well."]}],
+  fg:{k:'fruit',n:1,t:"A Soul Fruit from my orchard. Grown from seeds the wind brought, like all of them. Go on."}},
+ 'Pell':{say:{1:["Are you going up the ridge? I heard there's an epic Anispi up there!","I'm going to be a Breeder when I grow up."],
+   3:["A Solcub lives up on Highcrag! Its mane glows like the sun. Will you find it for me? Just to see?"]},
+  extra:()=>S.beat.pell_done?["Your drawing is on my wall. I used the brightest crayon I had for the mane."]:[],
+  ask:[{q:'What does a Breeder do?',a:["Looks after Anispi eggs and helps them grow up happy. Best job in the whole world.","I practise on Dad's Puddlepaw. It doesn't lay eggs. I practise anyway."]}]},
+ 'Granny Wil':{say:{1:["The ranger won't let anyone onto Highcrag without a Sigil. Quite right too.","Sit a while, dear. Your Anispi looks tired."],
+   3:["Past the ridge there's a grove where the sun pools like honey. My grandmother saw a Lumipup there, once."],
+   4:["My grandmother's Lumipup... I wonder if its grandchildren are up there still. Did you see one? Was it happy?"]},
+  ask:[{q:'What was your grandmother like?',a:["Stubborn as a mule and twice as kind. She walked to Helion Grove at seventy, with the Sigil from her youth.","She said a Lumipup sat with her all afternoon. Then it went back into the light, and she came home happy."]},
+   {q:'Why guard the ridge so closely?',a:["The wind up there knocks grown folk flat, and the wild Anispi are proud. Without a Sigil you'd be lost in a day.","Our ranger has turned back cleverer people than you. Well. Bigger, anyway."]}],
+  fg:{k:'fruit',n:1,t:"You sat and listened to an old woman ramble. Take this Soul Fruit. Your partner will thank you, even if your feet don't."}},
+ 'Mum':{say:{1:["Fourteen! I still remember carrying you home from the Soul Center in a basket.","Eat something before you go. Rites are hungry work.","Hesk gave you a hard time? He gave me one at my own Rite. Some things never change."],
+   2:["Whisperwood already! Take a cloak. The north path is windy."],
+   3:["A Sigil holder, in my kitchen! Sit down, I'll make honey cakes.","Your partners are always welcome here. Even the muddy ones."],
+   4:["Wren wrote to me. She says you're doing well and eating badly. Sit. I'm making stew."]},
+  ask:[{q:'What was your Rite like?',a:["Water answered me. A Rivlet swam straight into my arms and soaked my best tunic.","It lives by the river now. We visit. Partners don't always stay forever, love. The bond does."]},
+   {q:'How well do you know Warden Hesk?',a:["Everyone knows Hesk. He's patched up half the village's Anispi and complained about every single one.","He wasn't always the warden, you know. He travelled once, when he was young. He never talks about it."]}],
+  fg:{k:'fruit',n:2,t:"Take these for the road. Two Soul Fruit, one for each pocket. And write to me!"}},
+ 'Potter Linos':{say:{1:["I'm here for glaze. Thea gets the good pigments from Halcyra.","My Glimmerkit sits on the clay to keep it warm. Best kiln helper in Verdance."],
+   3:["A Sigil holder shopping at Thea's! I'll tell everyone my glaze shares a shelf with a champion."]},
+  ask:[{q:'What do you make?',a:["Amphorae, lamps, cups. The amethyst-glaze lamps sell best. Folk say they keep a house's spirits calm.","Do they? No idea. But my Glimmerkit naps under one every afternoon."]}]},
+ 'Old Mira':{say:{1:["I sell my figs to Thea now. Saves my old knees standing at a stall all day.","In my day we bonded with nothing but patience and a pocket of figs."],
+   3:["A Sigil! In my day we earned those with patience and a pocket of figs. ...And battles. Mostly battles."]},
+  ask:[{q:'How do you bond with figs?',a:["Sit very still with a fig in your open hand. Don't look at the Anispi. Look at the sky.","It comes. They always come, in the end, if you're patient. Young people today just throw the fig."]}],
+  fg:{k:'fruit',n:1,t:"Here, a Soul Fruit. Not a fig, but I won't tell if you won't."}},
+ 'Nonna Rhea':{post:["A Sigil! When I was a girl, only one person in Mossford held one. He still lives here. Ask him nicely."],
+  say:{1:["Milo and Tess are my grandchildren. If you see them, tell them supper is at sunset.","That snoring by the fire is my old Puddlepaw. Don't wake him, he gets grumpy."],
+   3:["A Sigil! When I was a girl, only one person in Mossford held one. He still lives here. Ask him nicely."],
+   4:["Milo says you walked into the sacred places. He also says he saw a dragon in the bath. I believe one of those."]},
+  ask:[{q:'Tell me about your Puddlepaw.',a:["We bonded when I was fourteen, the year the river flooded. He kept the water out of our house all night.","Now he snores by the fire and dreams of puddles. He's earned it."]},
+   {q:'Who held a Sigil in Mossford?',s:3,a:["A fierce, scruffy boy. Orin's own teacher struck the Gale Sigil for him, and the whole village had cake.","Then he came home and kept the Soul Center, and he's grumbled at everyone since. You might know him."]}]}};
+for(const k in VIL)VIL[k].forEach(v=>{if(DV[v.name])Object.assign(v,DV[v.name])});
+/* Tess, missing in Whisperwood during her side story */
+VIL.wood=(VIL.wood||[]).concat([{name:'Tess',x:12,y:9,kid:1,fem:1,still:1,pal:{h:'#2a2440',r:'#ff9ab8'},when:()=>S&&S.beat.tessq===1,lines:["..."]}]);
+
+/* ----- Orin and Pip: a word before the battle, topics after ----- */
+NPC.P.hb={at:0,o:[{t:'"Let\'s battle!"',r:["Pip: Ha! I like you already."]},{t:'"How long have you trained?"',r:["Pip: Two whole years, since my Rite. I've lost to Master Orin four times. ...Five."]}]};
+NPC.M.hb={at:0,o:[{t:'"I\'m here for the Gale Sigil."',r:["Orin: Everyone is. Few ask what it is for. Perhaps you will, afterwards."]},
+  {t:'"Why do Masters test people?"',r:["Orin: A Sigil opens the sacred places. I must be sure whoever walks in will not harm what lives there.","Orin: So I do not test your strength. I test whether your partners would follow you into a storm."]}]};
+NPC.M.pfx='Orin';NPC.M.show="{m}. It stands like a partner who trusts you. That is the whole of it, really.";
+NPC.M.ask=[{q:'What is a Sigil, really?',a:["Long ago Aelia broke the Concord Seal into five shards, so no one person could hold the trust of the Three alone.","The shard stays in this shrine. Your Sigil is its echo. It glows only for a bond that is real, so no thief can use one."]},
+ {q:'Who taught you?',a:["A Master far stricter than me. She could hold a gust still in her open hand and make it sing.","She once struck the Gale Sigil for a fierce, scruffy boy from Mossford. He keeps a Soul Center now, I hear."]},
+ {q:'What does the Iron Veil want?',a:["The sacred places, for now. Iron nets for the Rite Anispi. But that is a means, not an end.","A man who collars a Rite Anispi is practising for something bigger. I would very much like to know what."]}];
+
+/* ----- story scenes: the opening keeps it to one easy choice at a time ----- */
+const dlgMum=()=>talkBack([{t:'"Thanks, Mum!"',r:["Mum: Don't thank me yet. The icing went a bit sideways."]},
+  {t:'"I\'m nervous about the Rite."',r:["Mum: Everyone is, love. The Rite doesn't test you. It listens. Just be yourself."]}]);
+const dlgRite=()=>talkBack([{t:'"I\'m ready."',r:["Warden Hesk: Good. Less talking, more answering."]},
+  {t:'"What if nothing answers me?"',r:["Warden Hesk: Forty years in this hall and something has always answered. Don't flatter yourself."]}]);
+const dlgRivalIntro=R=>talkBack([{t:'"You\'re on!"',r:[`${R.name}: That's the spirit!`]},
+  {t:'"Go easy on me?"',r:[`${R.name}: Not a chance! ...Okay. Maybe a little.`],f:()=>{S.beat.rvEasy=1}}]);
+async function dlgHb(n){S.beat[n.key+'_hb']=1;await talkBack(n.hb.o)}
+async function dlgVeil(V){await talkBack([
+  {t:'"Anispi are partners, not tools."',r:[`${V.name}: Partners. That's what the Concord says. Ask the people of Kalder's Rest what partners did for them.`,`${V.name}: A herd of frightened Cragram brought the mountain down on their homes. Nobody bonded with that.`]},
+  {t:'"Who are the Iron Veil?"',r:[`${V.name}: The ones who keep Verdance safe while everyone else plays with their pets.`,`${V.name}: Magister Ferro has seen what wild Anispi can do. He's making sure it never happens again.`]},
+  {t:'Say nothing',c:'#a9a4d6',r:[`${V.name}: Nothing to say? Smart. Most people talk too much.`]}])}
+async function dlgRivalB0(R){if(S.beat.rvEasy)await say(`${R.name}: And no going easy this time. You asked me that once. Never again!`)}
+
+/* ----- Warden Hesk: his greetings change as your journey grows, and at the end of Chapter 1 he shows you something ----- */
+const HESK={1:["Back again? Fine. Hand them over.","Muddy paws on my clean floor. Again. Hand them over.","Let me guess. Tall grass. Hand them over.","Your partner is tired because YOU are tired. They feel it, you know. Sit down."],
+ 2:["Beat the Whisperwood boy, I hear. He was in here twice this week, sulking. Hand them over.","Going up to Aeolia? Daphne keeps the Soul Center there. Better bedside manner than me, she'll tell you."],
+ 3:["Sigil holder or not, the floor rules stand. Paws wiped. Hand them over.","Orin still drinks that tar he calls tea? Some things never change. Hand them over."],
+ 4:["Halcyra next? Marisa keeps the Soul Center there. Tell her the old grump sends his regards.","Grey cloaks in both sacred places. Hmph. Hand them over, and keep your eyes open out there."]};
+async function heskHello(){const st=Math.max(1,DSTAGE());
+  if(st>=4&&!S.beat.heskOld){S.beat.heskOld=1;
+    await say('Warden Hesk: Both sacred places. And grey cloaks waiting in each. Hmph.');
+    await say('*Hesk opens a drawer under the counter and sets something down: a Gale Sigil, dull as an old coin.');
+    await say('Warden Hesk: Mine. Orin\'s teacher struck it for me when I wasn\'t much older than you.');
+    await say('Warden Hesk: It glowed for years. Then I let a friend walk away angry, and it has never shone the same since.');
+    await talkBack([{t:'"Who was the friend?"',r:['Warden Hesk: Someone who decided love was a weakness and iron was the cure.','Warden Hesk: ...That\'s enough stories for one day.']},
+      {t:'"Why show me this?"',r:['Warden Hesk: Because the Veil doesn\'t send grey cloaks for nothing. When they come for you properly, remember this.','Warden Hesk: A Sigil shines for bonds, not for wins. Don\'t let anyone talk you out of yours.']},
+      {t:'Say nothing',c:'#a9a4d6',r:['*Hesk puts the Sigil away. For a moment he looks older than you have ever seen him.']}]);
+    await say('Warden Hesk: Now. Hand them over before I change my mind about being nice.');return}
+  const k='hk'+st;if(!S.beat[k]&&st>1){S.beat[k]=1;await say('Warden Hesk: '+HESK[st][0]);return}
+  await say('Warden Hesk: '+pick([...HESK[st],...(st>1?HESK[1].slice(0,2):[])]))}
+
+/* ----- side story (stage 3): Tess follows a grey cloak into Whisperwood ----- */
+Object.assign(STORY,{
+ 'Milo':[{f:'tessq0',ok:()=>DSTAGE()>=3,say:["Milo: You're back! Have you seen Tess? She went into Whisperwood this morning to spy on the grey cloaks.","Milo: She said it was a game. It's been hours. I'm not allowed in the wood without an Anispi, and Nonna will...","Milo: Please. You've got a Sigil. You can find anyone."],
+   then:async()=>{S.beat.tessq=1;refreshVill();await talkBack([{t:'"I\'ll find her."',r:["Milo: Thank you! She always hides near the pond. Or she says she does. She says lots of things."]},
+     {t:'"Tell Nonna Rhea. Now."',r:["Milo: ...You're right. I'll tell her. But YOU find Tess, okay? Promise?"],f:()=>{S.beat.tessRhea=1}}]);
+     await say('*Side story: find Tess in Whisperwood.')}}],
+ 'Tess':[{f:'tessfound',ok:()=>S.beat.tessq===1&&S.map==='wood',say:[],then:tessScene}],
+ 'Nonna Rhea':[{f:'tessR',ok:()=>S.beat.tessq===2,say:[],then:async()=>{
+   await say(S.beat.tessRhea?'Nonna Rhea: Milo told me everything. I sat by that door all afternoon, listening for footsteps.':'Nonna Rhea: Tess told me where she was. Eventually. After a great deal of looking at her shoes.');
+   await say('Nonna Rhea: You brought my girl home. I won\'t forget it. Here. And come for supper whenever you like.');
+   await dGift({k:'charm',n:1});await dGift({k:'coins',n:20})}}]});
+async function tessScene(){const a=S.team[0];
+  await say('*Tess is crouched in the long grass, very still. In front of her a Duskmouse is tangled in an iron net, a dull iron band round its neck.');
+  await say('Tess: Shh! It\'s hurt. The grey cloak dropped the net when it bit him, and he ran. I couldn\'t just leave it.');
+  await say('Tess: I tried to get the collar off. It won\'t open. It just keeps... looking at me.');
+  await talkBack([{t:'"Let me try."'},{t:'"Stand back, Tess."'}]);
+  await say(`*You kneel by the net. ${nm(a)} pushes past you and presses its nose to the iron band.`);
+  await say('*Soul light runs into an old seam in the metal. The collar cracks and drops into the grass.');
+  await say('*The Duskmouse shakes itself free of the net. It looks at you both for a long moment, then vanishes into the ferns.');
+  const up=bondUp(a,4);await say(`${nm(a)} glows softly, proud of itself.`+(up?` Bond rose to ${bondLv(a)}!`:''));
+  await say('Tess: ...It wasn\'t a game. The grey cloak was nice to me at first. He said I could help catch "strays".');
+  await say('Tess: Are you going to tell Milo? And Nonna?');
+  await talkBack([{t:'"No. But never do that again."',f:()=>{S.beat.tessKept=1},r:['Tess: I won\'t. I promise. I promise on my Rite.']},
+    {t:'"Milo was scared to death."',r:['Tess: ...He was? Milo doesn\'t get scared.','Tess: I\'ll go home. Right now. Straight home.']}]);
+  S.beat.tessq=2;S.freed=(S.freed||0)+1;
+  await say('*Tess runs back towards Mossford. The iron collar lies in the grass, cold and empty.');
+  await say('*Side story complete. Nonna Rhea will want to see you.')}
+
+/* ----- a surprise at home after Chapter 1: someone in grey came by ----- */
+STORY['Mum']=[{f:'vletter',ok:()=>DSTAGE()>=4,say:[],then:async()=>{const V=S.veil.name,t=S.trust||0;
+  if(t>=1){await say('Mum: Oh! Someone slipped this under the door last night. A youngster in a grey cloak, Elsa says. Didn\'t knock.');
+    await say('*A scrap of paper, folded very small. The writing is neat and cramped.');
+    await say(t>=2?`*"It eats now. Only fruit, and only from my hand. Don't read anything into it. ${V}."`:`*"What would you know about it, I said. I keep asking myself that. ${V}."`)}
+  else{await say('Mum: A youngster in a grey cloak stood at our gate for a long time last night. Just looking at the house.');await say('Mum: When I opened the door they were gone. Friends of yours?')}
+  await talkBack([{t:'"Someone I worry about."',r:['Mum: Then they\'re lucky. Not many people get worried about.']},
+    {t:'"I don\'t know yet."',r:['Mum: That\'s an honest answer. Keep your eyes open, love. And your door shut.']}])}}];
+
+/* ----- the Journey box shows an accepted side story under the main goal ----- */
+const goal=()=>{const g=goal0();return S&&S.beat&&S.beat.tessq===1?g+' Side story: find Tess in Whisperwood, near the pond.':g};
+
 setMap('town');
 
 /* ---------- state ---------- */
@@ -2149,14 +2404,14 @@ const loadLS=()=>{const c=[];try{c.push(JSON.parse(localStorage.getItem(SAVE)))}
 window.claude?.hot?.snapshot?.(()=>S);
 
 /* ---------- UI: messages, choices, controls ---------- */
-const msg=$('#msg'),msgP=$('#msg p'),arr=$('#msg .arr'),btns=$('#btns');
+const msg=$('#msg'),msgP=$('#msg p'),arr=$('#msg .arr'),btns=$('#btns');msgP.innerHTML='<span class="spk" hidden></span><span class="tx"></span>';const msgN=msgP.firstChild,msgT=msgP.lastChild;
 let msgRes=null,chRes=null;
 /* letters appear one by one (Settings > Text speed). The rest of the line is already there, hidden, so the box never jumps. Tap to show it all. */
 let twT=null,twFull='';const twSp=()=>{try{const v=localStorage.getItem('sm_txt');return v===null?22:+v}catch(e){return 22}};
 const escT=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
-function twDone(){if(twT){clearInterval(twT);twT=null}msgP.textContent=twFull}
-function twType(t,fast){if(twT){clearInterval(twT);twT=null}twFull=t;const sp=twSp()*(fast?.5:1);if(!sp||t.length<2){msgP.textContent=t;return}
-  let i=0;const draw=()=>{msgP.innerHTML=escT(t.slice(0,i))+'<span style="visibility:hidden">'+escT(t.slice(i))+'</span>'};draw();
+function twDone(){if(twT){clearInterval(twT);twT=null}msgT.textContent=twFull}
+function twType(t,fast){if(twT){clearInterval(twT);twT=null}twFull=t;const sp=twSp()*(fast?.5:1);if(!sp||t.length<2){msgT.textContent=t;return}
+  let i=0;const draw=()=>{msgT.innerHTML=escT(t.slice(0,i))+'<span style="visibility:hidden">'+escT(t.slice(i))+'</span>'};draw();
   twT=setInterval(()=>{i++;if(i%3===0)try{SND.fx('blip')}catch(e){}if(i>=t.length){twDone();return}draw()},sp)}
 const twDur=t=>twSp()*.5*t.length;
 
@@ -2167,7 +2422,7 @@ Object.assign(POR,{"hero_boy0":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
 function porFor(t){if(msg.classList.contains('cine'))return null;const m=/^([^:]{2,24}):\s/.exec(t||'');if(!m)return null;const n=m[1];
   if(/Hesk/.test(n))return POR.hesk;if(/Wren/.test(n))return POR.wren;if(/Orin/.test(n))return POR.orin;if(/Pip/.test(n))return POR.pip;
   if(S&&S.rv&&n===S.rv.name)return S.rv.fem?POR.rival_f:POR.rival_m;if(S&&S.veil&&n===S.veil.name)return S.veil.fem?POR.veil_f:POR.veil_m;return null}
-function show(t,a,fast){msg.hidden=false;twType(t,fast);arr.hidden=!a;const pu=porFor(t);let pi=msg.querySelector('.por');if(pu){if(!pi){pi=document.createElement('img');pi.className='por';pi.alt='';msg.prepend(pi)}if(pi.getAttribute('src')!==pu)pi.src=pu;pi.hidden=false}else if(pi)pi.hidden=true}
+function show(t,a,fast){msg.hidden=false;const cine=msg.classList.contains('cine'),sp=spkOf(t);let body=sp?sp.body:String(t),it=false;if(!sp&&!cine&&body[0]==='*'){body=body.slice(1);it=true}else if(sp&&body[0]==='~'){body=body.slice(1);it=true}else if(!sp&&!cine&&!B)it=true;msgN.textContent=sp?sp.n:'';msgN.hidden=!sp;msgT.classList.toggle('nar',it);twType(body,fast);arr.hidden=!a;const pu=sp?dPor(sp.n):null;msg.classList.toggle('hp',!!pu);let pi=msg.querySelector('.por');if(pu){if(!pi){pi=document.createElement('img');pi.className='por';pi.alt='';msg.prepend(pi)}if(pi.getAttribute('src')!==pu)pi.src=pu;pi.hidden=false;if(pi.dataset.n!==sp.n){pi.dataset.n=sp.n;pi.classList.remove('pop');void pi.offsetWidth;pi.classList.add('pop')}}else if(pi){pi.hidden=true;pi.dataset.n=''}}
 /* ---------- sound: an original soundtrack, written note by note and played live with Web Audio (no recordings, no samples) ---------- */
 const SND=(()=>{
   let ac=null,master,mus,sfx,rev,dry,comp,cur=null,want=null,timer=null,step=0,nextT=0,loopN=0,duck=1;
@@ -2359,7 +2614,7 @@ function update(){
     if(vill.some(v=>v.x===nx&&v.y===ny)){tpath=[];tact=null;return}
     if(WALK.includes(t))mv={dx,dy,t:0};else if(NPC[t])talk(t);else if(t==='d'||(t==='C'&&dy<0&&tileAt(nx,ny+1)==='K')||'ogD'.includes(t))door(nx,ny,t)}
   if(mv){mv.t+=2;if(mv.t>=16){S.x+=mv.dx;S.y+=mv.dy;mv=null;step()}}}
-function wander(){vill.forEach(v=>{if(v.t>0){v.t-=1;return}if(--v.cd>0)return;v.cd=90+Math.floor(Math.random()*140);
+function wander(){vill.forEach(v=>{if(v.t>0){v.t-=1;return}if(v.still||--v.cd>0)return;v.cd=90+Math.floor(Math.random()*140);
   const[dx,dy]=pick([[1,0],[-1,0],[0,1],[0,-1]]),nx=v.x+dx,ny=v.y+dy,t=tileAt(nx,ny);
   if(Math.abs(nx-v.hx)>3||Math.abs(ny-v.hy)>3||!'.,=:F'.includes(t))return;
   if((nx===S.x&&ny===S.y)||(mv&&nx===S.x+mv.dx&&ny===S.y+mv.dy)||vill.some(o=>o!==v&&o.x===nx&&o.y===ny)||npcPos.some(n=>n.x===nx&&n.y===ny))return;
@@ -3987,7 +4242,7 @@ function wild(){const z=MAPS[S.map].zone(S.x,S.y),bias=pas('seeker',5)?.4:0,sc=S
   battle([mon(ln,lv,stg,bias)],null)}
 function center(){if(busy||B)return;busy=true;held=null;padOn();(async()=>{
   const tw=(MAPS[S.map]&&MAPS[S.map].town)||S.map;if(tw!=='town'){S.rc=tw;if(!S.beat.daphne){S.beat.daphne=1;await say('Healer Daphne: Welcome to the Soul Center of Aeolia. Climbed all the way up from Whisperwood? Then your partners have earned a rest.')}else await say(pick(['Healer Daphne: Windswept again? Let me see them.','Healer Daphne: Master Orin keeps me busy, but I always have time for you.','Healer Daphne: Sit, breathe. I\'ll look after them.']))}
-  else if(S.badges.length&&!S.beat.heskSig){S.beat.heskSig=1;S.rc='town';await say('Warden Hesk: Hmph. The Gale Sigil. I heard.');await say('Warden Hesk: Don\'t let it go to your head. ...Your partners look proud of you, though. Hand them over.')}else{S.rc='town';await say(pick(['Warden Hesk: Back again? Fine. Hand them over.','Warden Hesk: Muddy paws on my clean floor. Again. Hand them over.','Warden Hesk: Let me guess. Tall grass. Hand them over.']))}heal();S.rest=(S.rest||0)+1;
+  else if(S.badges.length&&!S.beat.heskSig){S.beat.heskSig=1;S.rc='town';await say('Warden Hesk: Hmph. The Gale Sigil. I heard.');await say('Warden Hesk: Don\'t let it go to your head. ...Your partners look proud of you, though. Hand them over.')}else{S.rc='town';await heskHello()}heal();S.rest=(S.rest||0)+1;
   await say('Your team is restored to full health.');
   show('Use the Soul Shrine to reach your Soul Space?',false);
   const c=await choose([{t:'Soul Shrine',s:'Call or swap Anispi',v:'s',c:'#c07aff'},{t:'Leave',v:'l',c:'#a9a4d6'}]);if(tw==='town'&&!S.beat.agora){S.beat.agora=1;await say('Warden Hesk: Supplies? Not here any more. Thea runs the Agora now, the market hall south of the main road.')}
@@ -4024,8 +4279,8 @@ async function talk(c){const n=NPC[c];busy=true;held=null;padOn();
   if(n.key==='pip'&&pipLadder())return pipRematch();
   if(S.beat[n.key]){const a2=n.after2&&S.beat.vs_grove&&S.beat.vs_hollow;for(const l of(a2?n.after2:S.badges.length&&n.after1?n.after1:n.after))await say(l);
     if(a2&&n.key==='orin'&&!S.beat.ch1){S.beat.ch1=1;await say('Orin: The tide city, Halcyra, lies south past the Cypress Way. Master Nerissa holds the Tide Sigil there.');await say('Orin: Wren has gone ahead. She\'d never admit it, but she\'s worried. Go when you\'re ready.');await chapterCard()}
-    endTalk();return}
-  for(const l of n.hi)await say(l);battle(n.team.map(([l,v,s])=>mon(l,v,s)),n)}
+    if(n.ask)await chat({name:n.name,ask:n.ask,pfx:n.pfx,show:n.show});endTalk();return}
+  for(let i=0;i<n.hi.length;i++){await say(n.hi[i]);if(n.hb&&n.hb.at===i&&!S.beat[n.key+'_hb'])await dlgHb(n)}battle(n.team.map(([l,v,s])=>mon(l,v,s)),n)}
 function interact(){if(busy||B||mv)return;const[dx,dy]=DIR[S.dir],t=tileAt(S.x+dx,S.y+dy);
   const vv=vill.find(v=>v.x===S.x+dx&&v.y===S.y+dy);if(vv){villTalk(vv);return}
   if(ROOM&&roomUse(t,S.x+dx,S.y+dy))return;
@@ -5030,13 +5285,13 @@ async function intro(){S=fresh();S.pre=1;setMap('town');busy=true;hud();ctl('nex
   const rf=Math.random()<.5,vf=Math.random()<.5;S.rv={name:pick(rf?RIV.f:RIV.m),fem:rf};S.veil={name:pick(vf?VEIL.f:VEIL.m),fem:vf};
   cineOn(false);cineShot('bday');await say('Today is your 14th birthday.');cineOff();
   S.map='home';setMap('home');S.x=5;S.y=6;S.dir='l';
-  await say(`Mum: Happy birthday, ${S.name}! Fourteen today. I made honey cake.`);
+  await say(`Mum: Happy birthday, ${S.name}! Fourteen today. I made honey cake.`);await dlgMum();
   await say('Mum: Warden Hesk is waiting at the Soul Center for your Resonance Rite. It\'s just across the road, to the west. Off you go!');
   endTalk()}
 /* walking into the Soul Center on your birthday starts the Rite */
 async function riteScene(){busy=true;held=null;padOn();S.x=3;S.y=4;S.dir='u';const R=S.rv;if(R)cut={pal:RIV.pal,fem:R.fem,x:5,y:4,up:1};
   await say(R?`Warden Hesk: ${S.name} and ${R.name}. Two fourteen-year-olds on the same morning. Every year you lot traipse in here, wide-eyed and muddy.`:`Warden Hesk: ${S.name}, is it? Another fourteen-year-old. Every year you lot traipse in here, wide-eyed and muddy.`);
-  await say('Warden Hesk: Everyone can work with all six elements, but one answers you first. The Resonance Rite will find it. Answer honestly.');
+  await say('Warden Hesk: Everyone can work with all six elements, but one answers you first. The Resonance Rite will find it. Answer honestly.');await dlgRite();
   if(R)await say(`Warden Hesk: You first, ${S.name}. ${R.name}, wait your turn and don't touch anything.`);
   const{el,ln}=await rite();scene=null;
   cineOn(false);cineShot('space');await say('As the rite ends, something opens inside you, warm and wide. Your Soul Space is open.');cineOff();

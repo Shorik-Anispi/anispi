@@ -1264,6 +1264,12 @@ const rar=m=>RAR[LN[m.ln].rr];
 const RK=['c','u','r','e'],RXP={c:1,u:1.1,r:1.2,e:1.3,h:1.3,m:1.4};
 /* main-line partners who watch a won battle from the side learn too: each gets this share of the battle's XP (on top of the fighters' split) */
 const WATCH_XP=.25;
+/* catch-up XP: after the first Sigil each chapter has a suggested level (story script 3.1, top of each range), indexed by Sigils held.
+   A partner 6 or more levels below it learns CATCH_XP times the XP; the bonus fades in a straight line to x1 at the suggested level.
+   At or above it, normal XP, so it never speeds up over-levelling or the post-game. Chapter 1 (no Sigils) keeps its tuned pace. */
+const CATCH_XP=1.5,CATCH_LV=[0,25,34,43,52,60];
+const catchLv=()=>CATCH_LV[Math.min(CATCH_LV.length-1,S?S.badges.length:0)];
+const catchUp=m=>{const s=catchLv(),g=s-m.lv;return !s||g<=0?1:1+(CATCH_XP-1)*Math.min(1,g/6)};
 const effRr=m=>{const b=LN[m.ln].rr;return b==='h'||b==='m'?b:RK[Math.min(3,RK.indexOf(b)+(m.stg|0))]},effR=m=>RAR[effRr(m)];
 /* Aspects: the role an Anispi takes in its final form, set by its highest final-form stat (soul values included) */
 const ASP=[['Mender','Vitality','Heals a little of its LP after each of its moves.'],['Fighter','Strength','Contact moves hit 15% harder.'],['Rogue','Agility','Dodges 10% more attacks.'],['Caster','Soul','Soul moves hit 15% harder.'],['Guardian','Resistance','Takes 12% less damage.']];
@@ -4034,11 +4040,14 @@ async function shareXp(foe){
     for(const m of who){const g=Math.max(1,Math.round(pool*B.dmg.get(m)/dmgSum)+(m===fin?total-pool:0));await gainXp(m,g,m===fin)}}
   /* main-line partners who watched from the side learn a little too */
   const fought=new Set([...B.dmg.keys(),B.me]),watch=main().filter(m=>m.hp>0&&!fought.has(m)&&m.lv<lim().lv);
-  if(watch.length&&WATCH_XP){const w=Math.max(1,Math.round(total*WATCH_XP));await note(`Watching from the side, ${watch.map(nm).join(' and ')} ${watch.length>1?'each ':''}learned ${w} XP.`,1100);for(const m of watch)await gainXp(m,w,false,true)}
+  if(watch.length&&WATCH_XP){const w=Math.max(1,Math.round(total*WATCH_XP)),ws=watch.map(m=>catchUp(m)>1?Math.max(1,Math.round(w*catchUp(m))):w);
+    await note(ws.every(x=>x===w)?`Watching from the side, ${watch.map(nm).join(' and ')} ${watch.length>1?'each ':''}learned ${w} XP.`:`Watching from the side, ${watch.map((m,k)=>`${nm(m)} learned ${ws[k]} XP${ws[k]>w?' (catch-up bonus)':''}`).join(' and ')}.`,1100);
+    for(let k=0;k<watch.length;k++)await gainXp(watch[k],ws[k],false,true,true)}
   B.dmg=new Map();B.last=null}
-async function gainXp(m,g,fin,quiet){
+async function gainXp(m,g,fin,quiet,raw){
   const cap=lim().lv;if(m.lv>=cap){if(quiet)return;m.xp=Math.min(m.xp,xpFor(cap,m.ln));await note(`${nm(m)} is at level ${cap}, the limit for your Sigils. It can't gain XP until you earn another.`,1500);return}
-  m.xp=Math.min(m.xp+g,xpFor(cap,m.ln));plates();if(!quiet)await note(`${nm(m)} gained ${g} XP!${fin?' (final blow bonus)':''}`,1000);
+  const cu=raw?1:catchUp(m);if(cu>1)g=Math.max(1,Math.round(g*cu));
+  m.xp=Math.min(m.xp+g,xpFor(cap,m.ln));plates();if(!quiet)await note(`${nm(m)} gained ${g} XP!${fin?' (final blow bonus)':''}${cu>1?' (catch-up bonus)':''}`,1000);
   while(m.lv<cap&&m.xp>=xpFor(m.lv+1,m.ln)){const o=st(m);m.lv++;const n2=st(m);m.hp+=n2.hp-o.hp;plates();fxLevel(m);
     const up=[['Vit','vit'],['Str','str'],['Agi','agi'],['Soul','sol'],['Res','res']].filter(([,k])=>n2[k]>o[k]).map(([l,k])=>`${l} +${n2[k]-o[k]}`);
     await say(`${nm(m)} reached level ${m.lv}!${up.length?' '+up.join(', ')+'.':''}`);
@@ -4524,6 +4533,7 @@ function render(){const v=view,T=S.team;let h='';if(!v||v.p!=='mon')monLast='';o
        ${C.o.some(o=>o[2]!=='b')?`<button class="btn" data-cu="${i}" style="--c:#ff9a3c;margin-top:8px">Use ${esc(C.act)}<small>${c.id==='artisan'?(restLeft(c)>0?'Temper or Balance ready':'Rest at a Soul Center to refine again'):cdLeft(c)?`Ready in ${cdLeft(c)} steps`:'Ready outside battle'}</small></button>`:''}</div>`}).join(''):'<div class="box">Earn your first Soul Sigil to choose a career: Soul Mentor, Soul Seeker, Soul Binder, Soul Artisan or Soul Healer.</div>'}
       ${cs.length&&cs.length<2?slot(2,3):''}${cs.length&&cs.length<3?slot(3,5):''}${bk()}`}
   else if(v.p==='guide'){h=`<h2>Guide</h2><h3>Rarity and bonding cost</h3><p style="font-size:17px;margin:0 0 6px">Evolved wild Anispi count one rarity higher for each stage: harder to bond, more Soul Bond Power, more XP and coins.</p><div class="wheel">${Object.values(RAR).map(r=>`<div style="--c:${r.col}">${r.n}<small>Costs ${r.cost} SBP · ${/Epic|Heroic|Mythic/.test(r.n)?'very hard':r.n==='Rare'?'hard':r.n==='Uncommon'?'fair':'easy'} to bond</small><small>Stats +${Math.round((r.sm-1)*100)}%</small><small>${r.n==='Mythic'?'Legendary: one form, never evolves':'Evolves at Lv '+EVOR[Object.keys(RAR).find(k=>RAR[k]===r)].join(' / ')} · XP ×${XPR[Object.keys(RAR).find(k=>RAR[k]===r)]}</small></div>`).join('')}</div>
+      <h3>Catch-up XP</h3><p style="font-size:17px;margin:0 0 6px">${catchLv()?`Partners well below Lv ${catchLv()}, the suggested level for your next Sigil, learn up to ×${CATCH_XP} XP. The bonus shrinks as they close the gap and stops at Lv ${catchLv()}.`:`After your first Soul Sigil, partners far below the suggested level for the next Sigil learn up to ×${CATCH_XP} XP, so new bonds can catch up with your team.`}</p>
       <h3>Aspect wheel · final forms</h3><div class="wheel">${Object.keys(ABEAT).map(k=>`<div style="--c:#6fdcc0">${k}<small>Beats ${ABEAT[k].join(', ')}</small><small>${AWHY[k]}</small></div>`).join('')}</div>
       <h3>Element wheel · 1.5x</h3><div class="wheel">${RING.map(e=>`<div style="--c:${EL[e].c}">${EL[e].n}<small>Beats ${STRONG[e].map(x=>EL[x].n).join(', ')}</small><small>Weak to ${WEAK[e].map(x=>EL[x].n).join(', ')}</small><small>${EWHY[e]}</small></div>`).join('')}</div>${bk()}`}
   if(ovl.classList.contains('nv')&&!/^\s*<div class="(tabl|hub)"/.test(h)){const m=h.match(/<h2>([\s\S]*?)<\/h2>/);h=tabl(m?m[1]:v.p==='mon'?esc(nm(T[v.i])):'',m?h.replace(m[0],''):h)}

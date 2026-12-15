@@ -946,6 +946,42 @@ const SG={
   3:{e:'air',k:'n',f:'feather',n:{'':'Wisp Feather',T:'Gale Quill',TC:'Aetos Quill',N:'Whirl Feather',NF:'Zephyrus Feather'},x:{k:'self',s:'agi',v:.15,t:2,d:'Agility +15% for 2 turns'}},
   4:{e:'light',k:'c',f:'bite',n:{'':'Sunmark Bite',T:'Noonfang Bite',TC:'Lykeios Bite',N:'Dawnmark Bite',NF:"Leto's Bite"},x:{k:'heal',v:.1,d:'heals 10% of its LP'}},
   5:{e:'shadow',k:'c',f:'crescent',n:{'':'Crescent Swipe',T:'Halfmoon Swipe',TC:'Artemis Swipe',N:'Smoke Swipe',NF:'Selene Swipe'},x:{k:'veil',v:.25,d:"the foe's next move has a 25% chance to miss"}}};
+/* ---------- Signature skills for the other 32 lines (15 Dec 2026): one per line, built on its signature trait. Same numbers and tree shape as
+   the starters (see SGP). x = the trick branch's stage 3 extra; k 'foe' lowers one of the foe's stats. ---------- */
+Object.assign(SG,{
+  6:{e:'fire',k:'n',f:'plume',n:{'':'Ember Plume',T:'Blazewing Plume',TC:'Phoenix Plume',N:'Drifting Plume',NF:"Phoebe's Plume"},x:{k:'heal',v:.1,d:'heals 10% of its LP'}},
+  7:{e:'earth',k:'n',f:'glob',n:{'':'Mire Glob',T:'Sludge Glob',TC:'Lernaean Glob',N:'Bubbling Glob',NF:'Limnad Glob'},x:{k:'self',s:'res',v:.15,t:3,d:'Resistance +15% for 3 turns'}},
+  8:{e:'shadow',k:'c',f:'kick',n:{'':'Dusk Kick',T:'Nightfall Kick',TC:'Cacus Kick',N:'Twilight Kick',NF:'Hesperid Kick'},x:{k:'self',s:'str',v:.15,t:2,d:'Strength +15% for 2 turns'}},
+  9:{e:'light',k:'n',f:'prism',n:{'':'Reef Prism',T:'Coral Prism',TC:'Thaumas Prism',N:'Shimmer Prism',NF:"Electra's Prism"},x:{k:'self',s:'sol',v:.15,t:2,d:'Soul +15% for 2 turns'}},
+  10:{e:'air',k:'c',f:'horn',n:{'':'Gust Horn',T:'Summit Horn',TC:'Chrysomallos Horn',N:'Whirling Horn',NF:"Helle's Horn"},x:{k:'self',s:'agi',v:.15,t:2,d:'Agility +15% for 2 turns'}},
+  11:{e:'light',k:'c',f:'mane',n:{'':'Sunmane Rush',T:'Highsun Rush',TC:'Nemean Rush',N:'Glowmane Rush',NF:"Cybele's Rush"},x:{k:'foe',s:'res',v:.15,t:2,d:"the foe's Resistance -15% for 2 turns"}},
+  12:{e:'fire',k:'c',f:'trunk',n:{'':'Cinder Trunk',T:'Furnace Trunk',TC:'Cyclopean Trunk',N:'Kindling Trunk',NF:"Hestia's Trunk"},x:{k:'self',s:'res',v:.15,t:3,d:'Resistance +15% for 3 turns'}},
+  13:{e:'water',k:'c',f:'paddle',n:{'':'Paddle Smack',T:'Floodbank Smack',TC:'Achelous Smack',N:'Splashing Smack',NF:"Arethusa's Smack"},x:{k:'foe',s:'agi',v:.15,t:3,d:"the foe's Agility -15% for 3 turns"}},
+  14:{e:'earth',k:'n',f:'orbit',n:{'':'Pebble Orbit',T:'Stone Orbit',TC:'Uranian Orbit',N:'Wheeling Orbit',NF:"Rhea's Orbit"},x:{k:'foe',s:'str',v:.15,t:3,d:"the foe's Strength -15% for 3 turns"}},
+  15:{e:'air',k:'c',f:'fork',n:{'':'Swallow Dart',T:'Squall Dart',TC:'Notus Dart',N:'Streamer Dart',NF:"Procne's Dart"},x:{k:'veil',v:.25,d:"the foe's next move has a 25% chance to miss"}},
+  16:{e:'light',k:'n',f:'dawnstar',n:{'':'Dawnstar Flick',T:'Morningstar Flick',TC:'Eosphoros Flick',N:'Twinkle Flick',NF:"Hemera's Flick"},x:{k:'self',s:'sol',v:.15,t:2,d:'Soul +15% for 2 turns'}},
+  17:{e:'shadow',k:'c',f:'whip',n:{'':'Smoke Whip',T:'Ashen Whip',TC:'Erinyes Whip',N:'Wisp Whip',NF:"Asteria's Whip"},x:{k:'veil',v:.3,d:"the foe's next move has a 30% chance to miss"}},
+  18:{e:'fire',k:'n',f:'crest',n:{'':'Crest Flare',T:'Blazecrest Flare',TC:'Vesuvian Flare',N:'Fanning Flare',NF:"Aglaea's Flare"},x:{k:'foe',s:'acc',v:.15,t:2,d:"the foe's accuracy -15% for 2 turns"}},
+  19:{e:'water',k:'n',f:'curl',n:{'':'Seafoam Curl',T:'Breaker Curl',TC:'Proteus Curl',N:'Bubble Curl',NF:"Thetis' Curl"},x:{k:'heal',v:.12,d:'heals 12% of its LP'}},
+  20:{e:'air',k:'c',f:'cloud',n:{'':'Cloudtail Sweep',T:'Thunderhead Sweep',TC:'Brontean Sweep',N:'Wisping Sweep',NF:"Aura's Sweep"},x:{k:'veil',v:.3,d:"the foe's next move has a 30% chance to miss"}},
+  21:{e:'earth',k:'n',f:'grove',n:{'':'Sprout Grove',T:'Elder Grove',TC:"Athena's Grove",N:'Budding Grove',NF:"Dryad's Grove"},x:{k:'heal',v:.1,d:'heals 10% of its LP'}},
+  22:{e:'light',k:'n',f:'laurel',n:{'':'Laurel Ring',T:'Gilded Ring',TC:'Pythian Ring',N:'Ribbon Ring',NF:"Daphne's Ring"},x:{k:'heal',v:.15,d:'heals 15% of its LP'}},
+  23:{e:'shadow',k:'c',f:'moonwing',n:{'':'Moonwing Swoop',T:'Nightwing Swoop',TC:'Stygian Swoop',N:'Fluttering Swoop',NF:'Minyad Swoop'},x:{k:'heal',v:.1,d:'heals 10% of its LP'}},
+  24:{e:'shadow',k:'n',f:'ink',n:{'':'Murk Ink',T:'Deepsea Ink',TC:'Phorcys Ink',N:'Swirling Ink',NF:"Eurynome's Ink"},x:{k:'veil',v:.3,d:"the foe's next move has a 30% chance to miss"}},
+  25:{e:'light',k:'n',f:'eyespot',n:{'':'Crest Gleam',T:'Eyespot Gleam',TC:'Argus Gleam',N:'Shimmering Gleam',NF:"Io's Gleam"},x:{k:'foe',s:'acc',v:.15,t:2,d:"the foe's accuracy -15% for 2 turns"}},
+  26:{e:'earth',k:'c',f:'lantern',n:{'':'Tunnel Ambush',T:'Quarry Ambush',TC:'Trophonius Ambush',N:'Lantern Ambush',NF:"Persephone's Ambush"},x:{k:'self',s:'str',v:.15,t:2,d:'Strength +15% for 2 turns'}},
+  27:{e:'fire',k:'c',f:'anvil',n:{'':'Forge Slam',T:'Smelter Slam',TC:'Lemnian Slam',N:'Emberspot Slam',NF:"Aetna's Slam"},x:{k:'self',s:'res',v:.2,t:3,d:'Resistance +20% for 3 turns'}},
+  28:{e:'water',k:'n',f:'helix',n:{'':'Mist Spiral',T:'Spray Spiral',TC:'Palaemon Spiral',N:'Dancing Spiral',NF:"Amphitrite's Spiral"},x:{k:'self',s:'agi',v:.15,t:2,d:'Agility +15% for 2 turns'}},
+  29:{e:'light',k:'c',f:'eclipse',n:{'':'Glint Snatch',T:'Gold Snatch',TC:'Autolycus Snatch',N:'Sly Snatch',NF:'Coronis Snatch'},x:{k:'foe',s:'str',v:.15,t:3,d:"the foe's Strength -15% for 3 turns"}},
+  30:{e:'fire',k:'c',f:'tuft',n:{'':'Tuftfire Leap',T:'Blazetuft Leap',TC:"Orion's Leap",N:'Flickering Leap',NF:"Callisto's Leap"},x:{k:'self',s:'agi',v:.15,t:2,d:'Agility +15% for 2 turns'}},
+  31:{e:'light',k:'n',f:'aria',n:{'':'Swan Aria',T:'Radiant Aria',TC:"Apollo's Aria",N:'Rippling Aria',NF:"Calliope's Aria"},x:{k:'foe',s:'sol',v:.15,t:3,d:"the foe's Soul -15% for 3 turns"}},
+  32:{e:'earth',k:'c',f:'bone',n:{'':'Bone Drop',T:'Boulder Drop',TC:'Caucasus Drop',N:'Spinning Drop',NF:"Oread's Drop"},x:{k:'foe',s:'res',v:.15,t:3,d:"the foe's Resistance -15% for 3 turns"}},
+  33:{e:'light',k:'n',f:'emblem',n:{'':'Sun Emblem',T:'Bastion Emblem',TC:"Concordia's Emblem",N:'Dawnlit Emblem',NF:"Nike's Emblem"},x:{k:'self',s:'res',v:.2,t:3,d:'Resistance +20% for 3 turns'}},
+  34:{e:'shadow',k:'c',f:'cloak',n:{'':'Cloakwing Lash',T:'Ironwing Lash',TC:'Erebus Lash',N:'Shroud Lash',NF:"Melinoe's Lash"},x:{k:'veil',v:.35,d:"the foe's next move has a 35% chance to miss"}},
+  35:{e:'fire',k:'n',f:'geyser',n:{'':'Magma Spout',T:'Caldera Spout',TC:'Ketos Spout',N:'Steam Spout',NF:"Tethys' Spout"},x:{k:'heal',v:.1,d:'heals 10% of its LP'}},
+  36:{e:'shadow',k:'n',f:'gaze',n:{'':'Twilight Gaze',T:'Midnight Gaze',TC:"Athena's Gaze",N:'Hushed Gaze',NF:"Nyctimene's Gaze"},x:{k:'veil',v:.3,d:"the foe's next move has a 30% chance to miss"}},
+  37:{e:'earth',k:'c',f:'sunhorn',n:{'':'Sunhorn Charge',T:'Goldhorn Charge',TC:'Cretan Charge',N:'Gleaming Charge',NF:"Phaethusa's Charge"},x:{k:'self',s:'str',v:.15,t:2,d:'Strength +15% for 2 turns'}}});
+
 const SGP={'':{p:1,a:100},T:{p:75/55,a:95},TC:{p:95/55,a:90,pierce:.15},N:{p:60/55,a:100,sc:.3},NF:{p:70/55,a:100,sc:.4,xt:1}};
 for(const ln in SG){const g=SG[ln];MV['sg'+ln]={n:g.n[''],e:g.e,p:55,a:100,k:g.k,sg:+ln}}
 const isSig=id=>!!MV[id]&&MV[id].sg!==undefined;
@@ -958,6 +994,7 @@ function sgDesc(id,b){const g=SG[MV[id].sg],o=bxOf(id,b),S2=STS[STE[g.e]],p=Math
 async function sgExtra(side,a,d,x){if(a.hp<=0)return;
   if(x.k==='veil'){if(d.hp<=0)return;B.veil={s:oth(side),ch:x.v,t:2};fxVeil(oth(side));await note(`${who(side,a)} leaves a shimmering afterimage. The next attack on it may miss.`,1000)}
   if(x.k==='heal'){const mx=st(a).hp,h=Math.min(mx-a.hp,Math.floor(mx*x.v));if(h>0){a.hp+=h;plates();fxUtil(side,{e:MV['sg'+a.ln]?MV['sg'+a.ln].e:'light',k:'heal'});await note(`${who(side,a)} recovered ${h} LP.`,900)}}
+  if(x.k==='foe'){if(d.hp<=0)return;mdAdd(oth(side),'sgxf',x.s,1-x.v,x.t);fxUtil(side,{e:MV['sg'+a.ln]?MV['sg'+a.ln].e:'shadow',k:'foe'});await note(`${who(oth(side),d)}'s ${STW[x.s]} fell by ${Math.round(x.v*100)}% for ${x.t} turns.`,1000)}
   if(x.k==='self'){mdAdd(side,'sgx',x.s,1+x.v,x.t);fxUtil(side,{e:MV['sg'+a.ln]?MV['sg'+a.ln].e:'earth',k:'self'});await note(`${who(side,a)}'s ${STW[x.s]} rose by ${Math.round(x.v*100)}% for ${x.t} turns.`,1000)}}
 /* ---------- signature effects: each line's own shape, bigger on the power branch, a giant spectral copy and cracked ground at its end,
    element motes on the trick branch and a lingering mark at its end. Contact shapes sit where the body strikes; soul shapes fly from the Anispi. ---------- */
@@ -988,6 +1025,133 @@ const SGF={
   /* a silver crescent slash from the brow's moon */
   crescent(q,p,o){const{tx,ty,c,l,s,dir,i}=o,e=Math.min(1,p*2.4),a0=dir>0?-2.4:-.7,m=i?1:0;q.globalAlpha=(1-Math.max(0,p-.45)/.55)*(o.al||1);
     for(let k=0;k<3;k++){q.strokeStyle=k===1?'#e8e4ff':k?c:l;q.lineWidth=Math.max(1,(3-k)*s*.8);q.beginPath();q.arc(tx+(m?6:-2)*s,ty+(m?-4:0),(11-k*1.5)*s,a0+m*.6,a0+m*.6+e*Math.PI*.9);q.stroke()}}};
+/* the 32 new lines' signature shapes: what the skill leaves on the target. sgLay draws one at stage 1, two on the power branch,
+   a giant spectral copy at its end, and a small lingering copy at the trick branch's end. o = {tx,ty,gy,c,l,s,dir,al} */
+const sA=(q,a,o)=>{q.globalAlpha=Math.max(0,Math.min(1,a))*(o.al==null?1:o.al)},sFd=(p,k=.5)=>1-Math.max(0,p-k)/(1-k);
+Object.assign(SGF,{
+  /* three burning feathers stuck in a fan */
+  plume(q,p,o){const{tx,ty,c,l,s,dir}=o,u=EZ.o(Math.min(1,p*2.2));sA(q,sFd(p,.45),o);
+    for(let k=-1;k<=1;k++){q.save();q.translate(tx+k*5*s,ty-2*s);q.rotate(k*.45-dir*.4);q.fillStyle=l;q.beginPath();q.ellipse(0,-7*s*u,2.4*s,7*s*u,0,0,6.283);q.fill();
+      q.strokeStyle=c;q.lineWidth=.6;q.beginPath();q.moveTo(0,1);q.lineTo(0,-13*s*u);q.stroke();q.globalCompositeOperation='lighter';q.drawImage(glowTex('#ff9a1a'),-4*s,-18*s*u-p*5,8*s,8*s);q.restore()}},
+  /* a splat of bog mud that drips */
+  glob(q,p,o){const{tx,ty,s}=o,u=EZ.o(Math.min(1,p*3));sA(q,sFd(p,.5),o);q.fillStyle='#6a4a2a';
+    for(let k=0;k<7;k++){const a=k*.9,r=(k?4+k%3*2:0)*s*u;q.beginPath();q.arc(tx+Math.cos(a)*r,ty+Math.sin(a)*r*.7,(k?2.2:6)*s*u,0,6.283);q.fill()}
+    q.fillStyle='#7a5a36';for(let k=0;k<4;k++)q.fillRect(tx-6*s+k*4*s,ty+3*s,1.2*s,(2+p*8*(1+k%2))*s*.8);q.fillStyle='#b09060';q.fillRect(tx-2*s,ty-3*s,2*s,1.2*s)},
+  /* two hind-leg kick trails ending in impact stars */
+  kick(q,p,o){const{tx,ty,c,l,s,dir}=o,e=EZ.o(Math.min(1,p*2.6));sA(q,sFd(p,.4),o);q.lineCap='round';
+    for(const k of[0,1]){const x=tx+dir*(k*6-3)*s,y=ty+(3-k*7)*s,x0=x-dir*16*s,y0=y+10*s;
+      for(let j=0;j<2;j++){q.strokeStyle=j?'#ffb24a':l;q.lineWidth=(j?.8:2.2)*s;q.beginPath();q.moveTo(x0,y0);q.quadraticCurveTo(x-dir*10*s,y-2*s,fxL(x0,x,e),fxL(y0,y,e));q.stroke()}
+      if(e>.95)star(q,x,y,5*s*(1-p)+1,'#ffffff')}},
+  /* a rainbow fan thrown off the target */
+  prism(q,p,o){const{tx,ty,s,dir}=o,e=EZ.o(Math.min(1,p*2.4)),C=['#ff8a8a','#ffcf6a','#fff28a','#8ff0a0','#8ad0ff','#c8a0ff'];sA(q,sFd(p,.5),o);q.globalCompositeOperation='lighter';q.lineCap='round';
+    for(let k=0;k<6;k++){const a=(dir>0?0:Math.PI)+(k-2.5)*.22,L=18*s*e;q.strokeStyle=C[k];q.lineWidth=1.6*s;q.beginPath();q.moveTo(tx,ty);q.lineTo(tx+Math.cos(a)*L,ty+Math.sin(a)*L);q.stroke()}
+    q.drawImage(glowTex('#ffffff'),tx-5*s,ty-5*s,10*s,10*s)},
+  /* a curled ram's horn of wind */
+  horn(q,p,o){const{tx,ty,c,l,s,dir}=o,e=Math.min(1,p*2.2);sA(q,sFd(p,.45),o);q.lineCap='round';
+    for(let j=0;j<2;j++){q.strokeStyle=j?'#ffffff':'#c8b890';q.lineWidth=(j?.8:2.6)*s;q.beginPath();const N=22;for(let k=0;k<=Math.round(N*e);k++){const t=k/N,a=t*Math.PI*2.4,r=(12-t*9)*s,x=tx-dir*Math.cos(a)*r,y=ty-Math.sin(a)*r*.8;k?q.lineTo(x,y):q.moveTo(x,y)}q.stroke()}
+    for(let k=0;k<3;k++){q.strokeStyle=k%2?c:l;q.lineWidth=.6;q.beginPath();q.arc(tx,ty,(6+k*5+p*8)*s,p*5+k*2,p*5+k*2+1.6);q.stroke()}},
+  /* a noon corona: a lion's mane of sun rays */
+  mane(q,p,o){const{tx,ty,c,l,s}=o,e=EZ.o(Math.min(1,p*2));sA(q,sFd(p,.5),o);q.globalCompositeOperation='lighter';q.lineCap='round';
+    for(let k=0;k<14;k++){const a=k/14*6.283+p*1.5,r0=6*s,r1=(8+(k%2?6:11)*e)*s;q.strokeStyle=k%2?'#ff9a1a':'#ffef8a';q.lineWidth=(k%2?1:1.8)*s;q.beginPath();q.moveTo(tx+Math.cos(a)*r0,ty+Math.sin(a)*r0);q.lineTo(tx+Math.cos(a)*r1,ty+Math.sin(a)*r1);q.stroke()}
+    ring(q,tx,ty,6*s,'#fff6c0',1)},
+  /* the burning trunk lashes across in an S */
+  trunk(q,p,o){const{tx,ty,c,l,s,dir}=o,e=Math.min(1,p*2.4);sA(q,sFd(p,.45),o);q.lineCap='round';
+    for(let j=0;j<3;j++){q.strokeStyle=['#c22a10','#ff9a1a','#fff6c0'][j];q.lineWidth=[3.2,2,.8][j]*s;q.beginPath();const N=16;for(let k=0;k<=Math.round(N*e);k++){const t=k/N,x=tx-dir*(16-t*30)*s,y=ty-10*s+t*16*s-Math.sin(t*Math.PI*2)*6*s;k?q.lineTo(x,y):q.moveTo(x,y)}q.stroke()}},
+  /* the flat paddle tail smacks down and throws a fan of spray */
+  paddle(q,p,o){const{tx,ty,c,l,s,dir}=o,u=p<.3?EZ.o(p/.3):1;sA(q,sFd(p,.4),o);q.save();q.translate(tx-dir*4*s,ty);q.rotate(-dir*(1.3-u*1.3));
+    q.fillStyle='#7a5a3a';q.beginPath();q.ellipse(0,-9*s,4.5*s,9*s,0,0,6.283);q.fill();q.strokeStyle='#4a3420';q.lineWidth=.5;for(let k=0;k<4;k++){q.beginPath();q.moveTo(-3*s,-14*s+k*4*s);q.lineTo(3*s,-12*s+k*4*s);q.stroke()}
+    q.fillStyle=l;q.fillRect(-1*s,-19*s,2*s,2*s);q.restore();
+    if(u>=1){const r=(p-.3)/.7;q.strokeStyle=l;q.lineWidth=.8;for(let k=0;k<7;k++){const a=-Math.PI*(k+1)/8;q.beginPath();q.moveTo(tx+Math.cos(a)*6*s,ty+Math.sin(a)*4*s);q.lineTo(tx+Math.cos(a)*(8+r*12)*s,ty+Math.sin(a)*(5+r*10)*s);q.stroke()}}},
+  /* a ring of pebbles that circles in on the target */
+  orbit(q,p,o){const{tx,ty,s}=o,P2=ePal('earth');sA(q,sFd(p,.6),o);
+    for(let k=0;k<5;k++){const a=p*9+k*1.257,r=(16-p*10)*s,x=tx+Math.cos(a)*r,y=ty+Math.sin(a)*r*.35;q.fillStyle=Math.sin(a)>0?P2[2]:P2[3];q.beginPath();q.arc(x,y,1.8*s,0,6.283);q.fill();q.fillStyle=P2[0];q.fillRect(x-.6*s,y-.9*s,.8,.8)}},
+  /* a forked swallow-tail slash */
+  fork(q,p,o){const{tx,ty,c,l,s,dir}=o,e=EZ.o(Math.min(1,p*2.8));sA(q,sFd(p,.4),o);q.lineCap='round';
+    for(const m of[-1,1]){const x0=tx-dir*14*s,y0=ty+m*10*s,x1=tx+dir*8*s,y1=ty+m*s;for(let j=0;j<2;j++){q.strokeStyle=j?'#ffffff':c;q.lineWidth=(j?.7:2)*s;q.beginPath();q.moveTo(x0,y0);q.lineTo(fxL(x0,x1,e),fxL(y0,y1,e));q.stroke()}}},
+  /* a spinning four-point dawn star */
+  dawnstar(q,p,o){const{tx,ty,c,s}=o,r=(4+10*EZ.o(Math.min(1,p*2)))*s*(1-Math.max(0,p-.6));sA(q,1-Math.max(0,p-.5)*2,o);q.globalCompositeOperation='lighter';q.save();q.translate(tx,ty);q.rotate(p*3);
+    for(let j=0;j<2;j++){q.fillStyle=j?'#ffffff':'#ffdf4a';const rr=r*(j?.5:1);q.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,R=k%2?rr*.25:rr;q.lineTo(Math.cos(a)*R,Math.sin(a)*R)}q.fill()}q.restore()},
+  /* a long pink tail whip ending in a puff of smoke */
+  whip(q,p,o){const{tx,ty,s,dir}=o,e=Math.min(1,p*2.4);sA(q,sFd(p,.45),o);q.lineCap='round';q.strokeStyle='#e0a0d0';q.lineWidth=1.1*s;q.beginPath();let x=tx,y=ty;const N=18;
+    for(let k=0;k<=Math.round(N*e);k++){const t=k/N;x=tx-dir*(20-t*34)*s;y=ty+8*s-t*14*s+Math.sin(t*Math.PI*3+p*6)*4*s*(1-t*.5);k?q.lineTo(x,y):q.moveTo(x,y)}q.stroke();
+    q.fillStyle='#4a3a6a';for(let k=0;k<4;k++){q.beginPath();q.arc(x+Math.cos(k*1.6)*2*s,y+Math.sin(k*1.6)*2*s,(1.5+p*3)*s,0,6.283);q.fill()}},
+  /* the hoopoe's crest: a fan of flame-tipped feathers */
+  crest(q,p,o){const{tx,ty,s}=o,e=EZ.o(Math.min(1,p*2.2));sA(q,sFd(p,.5),o);q.lineCap='round';
+    for(let k=0;k<5;k++){const a=-Math.PI/2+(k-2)*.32*e,L=(10+(k%2?0:3))*s*e,x=tx+Math.cos(a)*L,y=ty-4*s+Math.sin(a)*L;q.strokeStyle='#f0c090';q.lineWidth=1.4*s;q.beginPath();q.moveTo(tx,ty-4*s);q.lineTo(x,y);q.stroke();
+      q.fillStyle='#1a1230';q.fillRect(x-1,y-1,2,2);q.globalCompositeOperation='lighter';q.drawImage(glowTex('#ff9a1a'),x-4*s,y-6*s,8*s,8*s);q.globalCompositeOperation='source-over'}},
+  /* a curling sea-foam wave */
+  curl(q,p,o){const{tx,ty,c,s,dir}=o,e=Math.min(1,p*2);sA(q,sFd(p,.5),o);q.lineCap='round';
+    for(let j=0;j<2;j++){q.strokeStyle=j?'#ffffff':'#3b93ff';q.lineWidth=(j?1:3)*s;q.beginPath();const N=20;for(let k=0;k<=Math.round(N*e);k++){const t=k/N,a=Math.PI*.5+t*Math.PI*2.2,r=(3+t*10)*s*(j?.85:1),x=tx+dir*Math.cos(a)*r,y=ty-4*s-Math.sin(a)*r;k?q.lineTo(x,y):q.moveTo(x,y)}q.stroke()}
+    q.fillStyle='#ffffff';for(let k=0;k<6;k++){const a=k*1.05+p*3;q.beginPath();q.arc(tx+Math.cos(a)*(12+p*4)*s,ty-4*s+Math.sin(a)*8*s,.9*s,0,6.283);q.fill()}},
+  /* a puffy cloud that sparks */
+  cloud(q,p,o){const{tx,ty,s}=o,u=EZ.o(Math.min(1,p*2.5));sA(q,.9*sFd(p,.5),o);
+    for(const[a,b,r]of[[-7,-2,5],[0,-5,6],[7,-2,5],[-3,2,4],[4,2,4]]){q.fillStyle=b<0?'#f4faff':'#d8e8f8';q.beginPath();q.arc(tx+a*s*u,ty-8*s+b*s*u,r*s*u,0,6.283);q.fill()}
+    if(p>.25&&p<.6){q.strokeStyle='#fff6a0';q.lineWidth=1;q.beginPath();q.moveTo(tx,ty-5*s);q.lineTo(tx-2*s,ty+1*s);q.lineTo(tx+1*s,ty+2*s);q.lineTo(tx-1*s,ty+8*s);q.stroke()}},
+  /* olive branches spring up from the ground */
+  grove(q,p,o){const{tx,s}=o,gy=o.gy||o.ty+16,e=EZ.o(Math.min(1,p*2.2));sA(q,sFd(p,.6),o);q.lineCap='round';
+    for(let k=-1;k<=1;k++){const x0=tx+k*8*s,h=(k?14:20)*s*e;q.strokeStyle='#6a5030';q.lineWidth=(k?1.4:2)*s;q.beginPath();q.moveTo(x0,gy);q.quadraticCurveTo(x0+k*4*s,gy-h*.5,x0+k*2*s,gy-h);q.stroke();
+      for(let j=1;j<4;j++){const y=gy-h*j/4,x=x0+k*(j/4)*3*s;q.fillStyle=j%2?'#7aa05a':'#a8c890';q.beginPath();q.ellipse(x+(j%2?2.5:-2.5)*s,y,2.4*s,s,j%2?.5:-.5,0,6.283);q.fill()}
+      if(!k&&e>.95){q.fillStyle='#3a4a20';q.beginPath();q.arc(x0+1.5*s,gy-h+3*s,1.3*s,0,6.283);q.fill()}}},
+  /* a golden laurel ring */
+  laurel(q,p,o){const{tx,ty,s}=o,r=(6+8*EZ.o(Math.min(1,p*2)))*s;sA(q,sFd(p,.5),o);q.globalCompositeOperation='lighter';q.strokeStyle='#ffe58a';q.lineWidth=1.2*s;q.beginPath();q.ellipse(tx,ty,r,r*.4,0,0,6.283);q.stroke();
+    for(let k=0;k<10;k++){const a=k/10*6.283+p*2;q.fillStyle=k%2?'#c8e07a':'#ffef8a';q.beginPath();q.ellipse(tx+Math.cos(a)*r,ty+Math.sin(a)*r*.4,2*s,.9*s,a+1.2,0,6.283);q.fill()}},
+  /* a crescent moon with a bat wing's scalloped edge */
+  moonwing(q,p,o){const{tx,ty,c,s,dir}=o,e=EZ.o(Math.min(1,p*2.4));sA(q,sFd(p,.45),o);q.fillStyle='#efe4ff';q.beginPath();q.arc(tx,ty,6*s*e,0,6.283);q.fill();q.fillStyle='#2a1660';q.beginPath();q.arc(tx+dir*2.6*s*e,ty-1.4*s,5.6*s*e,0,6.283);q.fill();
+    q.strokeStyle='#9b6bff';q.lineWidth=1.3*s;q.beginPath();for(let k=0;k<3;k++){const cx=tx-dir*(14-k*10)*s*e;q.moveTo(cx-5*s*e,ty+8*s);q.arc(cx,ty+8*s,5*s*e,Math.PI,0)}q.stroke()},
+  /* an ink blot with curling tendrils */
+  ink(q,p,o){const{tx,ty,s}=o,u=EZ.o(Math.min(1,p*2.5));sA(q,.9*sFd(p,.55),o);q.fillStyle='#1a1030';
+    for(let k=0;k<8;k++){const a=k*.785+.3,r=(k%2?7:10)*s*u;q.beginPath();q.arc(tx+Math.cos(a)*r*.7,ty+Math.sin(a)*r*.5,(k%2?2.4:3.2)*s*u,0,6.283);q.fill()}q.beginPath();q.arc(tx,ty,6*s*u,0,6.283);q.fill();
+    q.strokeStyle='#5a3a8a';q.lineWidth=.8*s;for(let k=0;k<4;k++){const a=k*1.57+p*2;q.beginPath();q.moveTo(tx,ty);q.quadraticCurveTo(tx+Math.cos(a)*10*s,ty+Math.sin(a)*8*s,tx+Math.cos(a+.8)*14*s*u,ty+Math.sin(a+.8)*10*s*u);q.stroke()}},
+  /* a peacock eye-spot that stares */
+  eyespot(q,p,o){const{tx,ty,s}=o,u=EZ.o(Math.min(1,p*2.4));sA(q,sFd(p,.5),o);
+    for(const[a,b,c2]of[[9,5.5,'#2a8a6a'],[6.5,4,'#3aa8c0'],[4.5,3,'#e8c040'],[3,2,'#1a3a8a'],[1.4,1,'#0a1030']]){q.fillStyle=c2;q.beginPath();q.ellipse(tx,ty,a*s*u,b*s*u*1.2,0,0,6.283);q.fill()}
+    q.fillStyle='#ffffff';q.fillRect(tx-s,ty-2*s,1,1);q.globalCompositeOperation='lighter';q.globalAlpha*=.6;q.drawImage(glowTex('#ffef8a'),tx-14*s,ty-14*s,28*s,28*s)},
+  /* rock spikes burst up under the target, lit by the lantern */
+  lantern(q,p,o){const{tx,s}=o,gy=o.gy||o.ty+16,e=EZ.o(Math.min(1,p*2));sA(q,sFd(p,.5),o);q.globalCompositeOperation='lighter';q.drawImage(glowTex('#ffcf6a'),tx-12*s,gy-14*s-e*8*s,24*s,24*s);q.globalCompositeOperation='source-over';
+    q.fillStyle='#4a3420';for(let k=-2;k<=2;k++){const h=(6+(2-Math.abs(k))*4)*s*e;q.beginPath();q.moveTo(tx+k*5*s-2.5*s,gy);q.lineTo(tx+k*5*s,gy-h);q.lineTo(tx+k*5*s+2.5*s,gy);q.fill()}
+    q.fillStyle='#ffd88a';q.fillRect(tx-1.5*s,gy-12*s-e*8*s,3*s,4*s);q.fillStyle='#7a5530';q.fillRect(tx-2*s,gy-13*s-e*8*s,4*s,1)},
+  /* an anvil strike: a fan of forge sparks and a molten line */
+  anvil(q,p,o){const{tx,ty,s}=o,e=EZ.o(Math.min(1,p*2.5));sA(q,sFd(p,.4),o);q.globalCompositeOperation='lighter';q.lineCap='round';
+    for(let k=0;k<12;k++){const a=-Math.PI*(k+.5)/12,r0=2*s,r1=(5+e*(k%3?10:16))*s;q.strokeStyle=k%2?'#ffd23d':'#fff6c0';q.lineWidth=.8*s;q.beginPath();q.moveTo(tx+Math.cos(a)*r0,ty+Math.sin(a)*r0);q.lineTo(tx+Math.cos(a)*r1,ty+Math.sin(a)*r1*.9);q.stroke()}
+    q.fillStyle='#ff5a1a';q.fillRect(tx-12*s*e,ty+1,24*s*e,1.4*s)},
+  /* a twin spiral of mist */
+  helix(q,p,o){const{tx,ty,c,s,dir}=o,e=Math.min(1,p*2.2);sA(q,sFd(p,.5),o);q.lineCap='round';
+    for(const ph of[0,Math.PI]){q.strokeStyle=ph?'#ffffff':'#8fd0ff';q.lineWidth=1.3*s;q.beginPath();const N=20;for(let k=0;k<=Math.round(N*e);k++){const t=k/N,x=tx-dir*(18-t*24)*s,y=ty+Math.sin(t*Math.PI*3+ph+p*8)*6*s*(1-t*.4);k?q.lineTo(x,y):q.moveTo(x,y)}q.stroke()}},
+  /* a gold disc that a dark disc slides across: the eclipse */
+  eclipse(q,p,o){const{tx,ty,s,dir}=o,u=EZ.o(Math.min(1,p*2.5)),r=7*s*u,k=EZ.io(Math.min(1,p*1.6));sA(q,sFd(p,.55),o);q.globalCompositeOperation='lighter';q.drawImage(glowTex('#ffdf4a'),tx-r*2.4,ty-r*2.4,r*4.8,r*4.8);
+    q.globalCompositeOperation='source-over';q.fillStyle='#ffd23d';q.beginPath();q.arc(tx,ty,r,0,6.283);q.fill();q.fillStyle='#1a1030';q.beginPath();q.arc(tx-dir*r*2*(1-k)+dir*r*.12,ty,r*.92,0,6.283);q.fill()},
+  /* two flaming ear tufts over three claw marks */
+  tuft(q,p,o){const{tx,ty,c,l,s,dir}=o,e=EZ.o(Math.min(1,p*2.6));sA(q,sFd(p,.45),o);
+    for(const m of[-1,1]){const x=tx+m*5*s,y=ty-8*s;q.fillStyle='#3a2a2a';q.beginPath();q.moveTo(x-2.5*s,y+6*s);q.lineTo(x+m*1.5*s,y-7*s*e);q.lineTo(x+2.5*s,y+6*s);q.fill();q.globalCompositeOperation='lighter';q.drawImage(glowTex('#ff9a1a'),x-4*s+m*1.5*s,y-11*s*e,8*s,8*s);q.globalCompositeOperation='source-over'}
+    q.lineCap='round';for(let k=0;k<3;k++){const o2=(k-1)*4*s,x0=tx-dir*8*s+o2;q.strokeStyle=k===1?'#ffffff':'#ff6a3d';q.lineWidth=s;q.beginPath();q.moveTo(x0,ty-2*s);q.lineTo(fxL(x0,tx+dir*6*s+o2,e),fxL(ty-2*s,ty+12*s,e));q.stroke()}},
+  /* a halo of light with song notes circling */
+  aria(q,p,o){const{tx,ty,s}=o,r=(5+10*EZ.o(Math.min(1,p*2)))*s;sA(q,sFd(p,.5),o);q.globalCompositeOperation='lighter';q.strokeStyle='#fff6c0';q.lineWidth=s;q.beginPath();q.ellipse(tx,ty-12*s,r,r*.3,0,0,6.283);q.stroke();
+    q.fillStyle='#ffffff';q.font=`bold ${Math.round(6*s)}px serif`;q.textAlign='center';for(let k=0;k<4;k++){const a=k*1.57+p*4;q.fillText(k%2?'♪':'♫',tx+Math.cos(a)*r,ty-4*s+Math.sin(a)*r*.5-p*4*s)}},
+  /* a bone dropped from on high, then cracks */
+  bone(q,p,o){const{tx,ty,s}=o,f=Math.min(1,p*2.2),y=fxL(ty-40*s,ty,EZ.i(f)),land=f>=1;sA(q,land?sFd(p,.5):1,o);q.save();q.translate(tx,y);q.rotate(land?.4:p*8);q.fillStyle='#f4ead6';q.fillRect(-6*s,-1.2*s,12*s,2.4*s);
+    for(const m of[-1,1])for(const n2 of[-1,1]){q.beginPath();q.arc(m*6*s,n2*1.4*s,1.6*s,0,6.283);q.fill()}q.restore();
+    if(land){q.strokeStyle='#3a2414';q.lineWidth=.7;for(let k=0;k<5;k++){const a=k*1.25+.3;q.beginPath();q.moveTo(tx,ty);q.lineTo(tx+Math.cos(a)*10*s,ty+Math.sin(a)*8*s);q.stroke()}}},
+  /* the griffin's sun emblem, like a shield boss */
+  emblem(q,p,o){const{tx,ty,s}=o,u=EZ.o(Math.min(1,p*2.2)),r=8*s*u;sA(q,sFd(p,.55),o);
+    for(const[k,c2]of[[1,'#e0a820'],[.75,'#ffef8a'],[.3,'#e0a820']]){q.fillStyle=c2;q.beginPath();q.arc(tx,ty,Math.max(.1,r*k),0,6.283);q.fill()}
+    q.globalCompositeOperation='lighter';q.strokeStyle='#fffbd2';q.lineWidth=.8*s;for(let k=0;k<12;k++){const a=k/12*6.283+p;q.beginPath();q.moveTo(tx+Math.cos(a)*r*1.1,ty+Math.sin(a)*r*1.1);q.lineTo(tx+Math.cos(a)*r*(1.3+p*.8),ty+Math.sin(a)*r*(1.3+p*.8));q.stroke()}},
+  /* two cloak-wings slash across in an X */
+  cloak(q,p,o){const{tx,ty,s}=o,e=EZ.o(Math.min(1,p*2.6));sA(q,sFd(p,.45),o);
+    for(const m of[-1,1]){const x0=tx-12*s,y0=ty-10*s*m,x1=fxL(x0,tx+12*s,e),y1=fxL(y0,ty+10*s*m,e),cx=(x0+x1)/2,cy=(y0+y1)/2;q.fillStyle='#1a0a30';q.beginPath();q.moveTo(x0,y0);q.quadraticCurveTo(cx+4*s*m,cy-4*s,x1,y1);q.quadraticCurveTo(cx-s*m,cy+s,x0,y0);q.fill();q.strokeStyle='#9b6bff';q.lineWidth=.7*s;q.stroke()}},
+  /* a geyser of magma and steam from under the target */
+  geyser(q,p,o){const{tx,s}=o,gy=o.gy||o.ty+16,h=46*s*Math.sin(Math.min(1,p*1.6)*Math.PI*.5)*(p>.75?1-(p-.75)/.25:1);sA(q,.95,o);
+    for(let j=0;j<3;j++){q.fillStyle=['#c22a10','#ff9a1a','#fff6c0'][j];const w=6*s*(1-j*.3);q.beginPath();q.moveTo(tx-w,gy);q.quadraticCurveTo(tx-w*.6,gy-h*.6,tx,gy-h);q.quadraticCurveTo(tx+w*.6,gy-h*.6,tx+w,gy);q.fill()}
+    q.fillStyle='#e8f4ff';for(let k=0;k<5;k++){q.beginPath();q.arc(tx+(k-2)*4*s,gy-h-2*s+Math.sin(k)*2,3*s*Math.min(1,h/(20*s)),0,6.283);q.fill()}},
+  /* an owl's eyes open in the dark over the target */
+  gaze(q,p,o){const{tx,ty,s}=o,u=Math.sin(Math.min(1,p*1.3)*Math.PI);sA(q,u,o);
+    for(const m of[-1,1]){const x=tx+m*7*s,y=ty-4*s;q.globalCompositeOperation='lighter';q.drawImage(glowTex('#c3a6ff'),x-7*s,y-7*s,14*s,14*s);q.fillStyle='#ffe58a';q.beginPath();q.arc(x,y,3*s,0,6.283);q.fill();
+      q.globalCompositeOperation='source-over';q.fillStyle='#0a0418';q.beginPath();q.arc(x,y,1.5*s,0,6.283);q.fill()}},
+  /* golden horns gore up through the target */
+  sunhorn(q,p,o){const{tx,ty,s,dir}=o,u=EZ.o(Math.min(1,p*2));sA(q,sFd(p,.45),o);q.lineCap='round';
+    for(const m of[-1,1])for(let j=0;j<2;j++){q.strokeStyle=j?'#fff6c0':'#e0a820';q.lineWidth=(j?.8:2.6)*s;q.beginPath();q.moveTo(tx-dir*12*s,ty+m*4*s);q.quadraticCurveTo(tx-dir*2*s,ty+m*12*s,tx+dir*(4+u*6)*s,ty+m*(2-u*8)*s);q.stroke()}
+    q.globalCompositeOperation='lighter';q.strokeStyle='#ffef8a';q.lineWidth=.6*s;for(let k=0;k<8;k++){const a=k*.785;q.beginPath();q.moveTo(tx+Math.cos(a)*6*s,ty+Math.sin(a)*6*s);q.lineTo(tx+Math.cos(a)*(8+u*8)*s,ty+Math.sin(a)*(8+u*8)*s);q.stroke()}}});
+/* the trick branch's extra can also lower a foe's stat */
+
 function fxSig(side,m,id,br,big){const g=SG[MV[id].sg],[ax,ay]=FXP[side],[tx,ty]=FXP[oth(side)],[c,l]=fxCol(g.e),dir=side==='me'?1:-1,F=SGF[g.f],T=br[0]||'',st=br.length;
   const base={ax,ay,tx,ty,c,l,dir},n=br==='T'||br==='TC'?(g.f==='feather'?3:g.f==='orb'?1:2):1,s=br==='T'||br==='TC'?1.35:1;
   /* the power branch's end: a giant spectral copy behind the strike, then cracks in the ground */
@@ -3375,7 +3539,7 @@ async function fxAct(side,m,id,br,i){const e=elOf(m),k=fxKind(id,m),f=B.fx[side]
   await cast(side,{wind:220});await shoot(side,e,16,{size:2.4})}
 /* what lands on the target */
 function fxHit(side,m,id,br,big,sgx){const e=elOf(m),k=fxKind(id,m),t=oth(side),P=ePal(e),[tx,ty]=anc(t,'c'),fire=m.e==='fire';
-  {const X=efx(m,id,k);if(X&&X.hit){X.hit(side,m,e,P,tx,ty,big);if(k!=='sig')fxBranch(side,m,br,big);if(big&&k!=='rush'){fxShake(2,220);shockRing(tx,ty,'#ffffff',26,12,1,.8)}return}}
+  {const X=efx(m,id,k);if(X&&X.hit){X.hit(side,m,e,P,tx,ty,big,br,id);if(k!=='sig')fxBranch(side,m,br,big);if(big&&k!=='rush'){fxShake(2,220);shockRing(tx,ty,'#ffffff',26,12,1,.8)}return}}
   if(k==='swipe'){swipeArc(side,['#ffffff','#e8e4ff','#ffffff'],{r:11});impStar(tx,ty,6);dust(t,7);burst('none',tx,ty,8,1.4)}
   else if(k==='tackle'){shockRing(tx,ty,'#ffffff',22,16,1.4,.6);impStar(tx,ty,8);dust(t,12);burst('none',tx,ty,12,2)}
   else if(k==='pulse'){for(let j=0;j<3;j++)shockRing(tx,ty,j%2?'#e0d8ff':'#ffffff',10+j*6,16+j*4,.9,1);burst('none',tx,ty,10,1.2)}
@@ -3627,7 +3791,152 @@ const EFX={
 EFX.shadow.claw={act:async(s,m,e,P)=>{emit(s,'p','shadow',50,2,{sp:.04});mo(s,500,p=>({a:1-.25*EZ.s(p)}));await wait(220);await dash(s,{fr:.52})},
   hit:(s,m,e,P,tx,ty)=>{slashes(s,'shadow',{n:3,len:17,col:['#1a0a30','#c3a6ff','#efe4ff'],glow:false});burst('shadow',tx,ty,12,1.4)}};
 const EFXK={shadowc0:'bite',shadowc1:'claw'};
-const efx=(m,id,k)=>{const E=EFX[m.e];if(!E)return null;if(k==='sig'){const f=SG[MV[id].sg]&&SG[MV[id].sg].f;return E['sig_'+f]||null}return E[EFXK[id]||k]||null};
+const efx=(m,id,k)=>{if(k==='sig'&&SGX[MV[id].sg])return SGX[MV[id].sg];const E=EFX[m.e];if(!E)return null;if(k==='sig'){const f=SG[MV[id].sg]&&SG[MV[id].sg].f;return E['sig_'+f]||null}return E[EFXK[id]||k]||null};
+/* ---------- the 32 new signature skills' animations (15 Dec 2026): act moves the body (the part that strikes leads) and resolves when the blow lands,
+   hit draws what lands, then sgLay adds the line's shape and its branch layer (doubled on the power branch, a giant spectral copy with cracked ground
+   at its end, spiralling element motes on the trick branch and a small lingering copy at its end). ---------- */
+function sgLay(side,id,br,big){const g=SG[MV[id].sg],F=SGF[g.f],t=oth(side);if(!F)return;const[tx,ty]=anc(t,'c'),[,gy]=anc(t,'g'),[c,l]=fxCol(g.e),dir=sgn(side),T=(br||'')[0]||'',pw=T==='T';
+  const base={tx,ty,gy,c,l,dir};
+  if(br==='TC'){fxAdd(30,(q,p)=>F(q,p,{...base,s:2.3,ty:ty-8,gy:gy,al:.35}));
+    fxAdd(34,(q,p)=>{q.globalAlpha=.8*(1-p);q.fillStyle='#3a2414';for(let k=-3;k<=3;k++){const len=Math.round((3+Math.abs(k))*Math.min(1,p*3));if(len>0)q.fillRect(tx+k*4+(k<0?-len:0),gy+(k%2),len,.8)}q.globalAlpha=.6*(1-p);q.fillStyle=l;q.fillRect(tx-14,gy-1,28,.8)})}
+  const n=pw?2:1,s=pw?1.25:1;for(let i=0;i<n;i++)fxAdd(26+i*4,(q,p)=>{if(p<i*.14)return;F(q,Math.min(1,(p-i*.14)/(1-i*.14)),{...base,s,tx:tx+dir*i*7,ty:ty-i*5,gy:gy})});
+  if(pw||big){fxAdd(12,(q,p)=>{q.globalAlpha=(1-p)*.7;ring(q,tx,ty,6+p*26,'#ffffff',1)});fxShake(2,220)}
+  if(T==='N')fxAdd(30,(q,p)=>{for(let k=0;k<8;k++){const a=p*7+k*.785,r=16*(1-p)+4;q.globalAlpha=1-p;q.fillStyle=k%2?c:l;q.fillRect(tx+Math.cos(a)*r,ty+Math.sin(a)*r*.6,1,1)}});
+  if(br==='NF')fxAdd(70,(q,p)=>{const ox=tx+Math.cos(p*6)*10,oy=ty+Math.sin(p*6)*5;F(q,.35,{...base,s:.6,tx:ox,ty:oy,gy:oy+10,al:.55*Math.sin(p*Math.PI)})})}
+/* a glow that follows a body point */
+function glowAt(side,n,c,frames,r=6,k=1){fxAdd(frames,(q,p)=>{const[x,y]=anc(side,n),rr=r*(.6+.4*Math.sin(Math.min(1,p*1.5)*Math.PI*.5))*k;q.globalCompositeOperation='lighter';q.globalAlpha=Math.sin(p*Math.PI);q.drawImage(glowTex(c),x-rr,y-rr,rr*2,rr*2)})}
+/* a feather drawn along the way it flies */
+function fthHead(side,c1,c2,len=6){return(q,x,y,p)=>{const[vx,vy]=vec(side);q.save();q.translate(x,y);q.rotate(Math.atan2(vy,vx)+Math.sin(p*20)*.15);q.fillStyle=c1;q.beginPath();q.ellipse(0,0,len,len*.32,0,0,6.283);q.fill();q.strokeStyle=c2;q.lineWidth=.6;q.beginPath();q.moveTo(-len,0);q.lineTo(len,0);q.stroke();q.restore()}}
+/* leave and come back hidden (burrow, shadow step): fade out, wait, then appear by the target */
+async function sgVanish(side,{ms=260,dy=0,tint='shadow'}={}){for(let i=0;i<8;i++){const[x,y]=ancR(side,'c',.3);ePt(tint,x,y,0,-.3)}await mo(side,ms,p=>({a:1-p,dy:dy*p,sx:1-.2*p}));B.fx[side].a=0}
+async function sgAppear(side,{fr=1,from=0,hold=420}={}){const[vx,vy]=vec(side),k=depthK(side,fr);B.fx[side].a=1;mo(side,hold,p=>({dx:vx*fr,dy:vy*fr+from*(1-EZ.o(Math.min(1,p/.3))),sx:k,sy:k,a:p<.8?1:1-(p-.8)/.2}));await wait(120);
+  setTimeout(()=>mo(side,260,p=>({a:p})),hold-60)}
+const SGX={
+ /* Pyrafly: its wings flare and it flings three burning feathers */
+ 6:{act:async(s,m,e,P)=>{mo(s,560,p=>({gl:.9*EZ.s(p),gc:'#ff9a1a',sx:1+.08*EZ.s(p)}));emit(s,'c','fire',30,3,{sp:.2,vy:-.4});await cast(s,{wind:320,up:2});
+    for(let j=0;j<3;j++){const sh=shoot(s,'fire',16,{arc:2+j*6,size:2,trail:2,head:fthHead(s,'#ffd23d','#c22a10')});if(j<2)await wait(70);else await sh}},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{burst('fire',tx,ty,14,1.6);fxAdd(40,()=>{if(Math.random()<.6)ePt('fire',tx+fxR(-8,8),ty+fxR(-4,6),0,-.6)});sgLay(s,id,br,big)}},
+ /* Mudnewt: puffs its cheeks and lobs a glob of bog mud */
+ 7:{act:async(s,m,e,P)=>{mo(s,380,p=>({sx:1+.1*EZ.s(p),sy:1-.06*EZ.s(p)}));await cast(s,{wind:360});
+    await shoot(s,'earth',22,{arc:18,size:3,trail:1,head:(q,x,y)=>{q.fillStyle='#6a4a2a';q.beginPath();q.arc(x,y,3.6,0,6.283);q.fill();q.fillStyle='#9a7a50';q.fillRect(x-1.6,y-2.2,1.6,1.2);if(Math.random()<.5)pt({x,y,vy:.4,ay:.08,l:14,s:.7,cs:['#6a4a2a'],sh:'drop'})}})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{const t=oth(s),[gx,gy]=anc(t,'g');for(let i=0;i<14;i++)pt({x:tx,y:ty,vx:fxR(-1.4,1.4),vy:fxR(-1.6,-.2),ay:.08,l:fxR(20,32),s:fxR(.8,1.4),cs:['#8a6a40','#6a4a2a','#4a3420'],sh:'drop'});
+     decal(gx,gy,'#4a3420',110,14);mo(t,500,p=>({dy:2*EZ.s(p),sy:1-.05*EZ.s(p)}));sgLay(s,id,br,big)}},
+ /* Duskember: ember eyes flare, it springs up and kicks with both hind legs */
+ 8:{act:async(s,m,e,P)=>{glowAt(s,'h','#ff6a3d',40,5);emit(s,'g','shadow',30,2,{sp:.15});mo(s,600,p=>({dy:p<.4?0:-14*Math.sin(Math.min(1,(p-.4)/.6*1.4)*Math.PI)}));await dash(s,{wind:240,go:160,fr:.56,lean:-.25,crouch:.18})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{burst('shadow',tx,ty,14,1.6);for(let i=0;i<8;i++)ePt('fire',tx+fxR(-6,6),ty+fxR(-6,6),fxR(-.6,.6),fxR(-1,-.2),{l:18});impStar(tx,ty,7,'#ffb24a');mo(oth(s),420,p=>({dx:sgn(s)*4*EZ.s(p),dy:-3*EZ.s(p)}));sgLay(s,id,br,big)}},
+ /* Haloreef: its gill fronds glow through every colour and it sends a prism beam */
+ 9:{act:async(s,m,e,P)=>{const C=['#ff8a8a','#ffcf6a','#8ff0a0','#8ad0ff','#c8a0ff'];fxAdd(36,(q,p)=>{const[x,y]=anc(s,'h');q.globalCompositeOperation='lighter';q.globalAlpha=Math.sin(p*Math.PI);for(let k=0;k<5;k++){const a=-Math.PI*(k+1)/6;q.drawImage(glowTex(C[k]),x+Math.cos(a)*8-3,y+Math.sin(a)*6-3,6,6)}});
+    await cast(s,{wind:380,rec:200});beam(s,['#c8a0ff','#8ad0ff','#8ff0a0','#fff28a','#ffffff'],{w:5,frames:32,grow:.3,wob:.6});fxAdd(24,()=>{const[x,y]=anc(s,'m');pt({x,y,vx:sgn(s)*fxR(.3,.8),vy:-fxR(.1,.5),l:24,s:.8,cs:['#ffffff','#d6f2ff'],sh:'ring',lw:.4})});await wait(220)},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{rays(tx,ty,{n:12,len:18,c:'#fff28a'});for(let i=0;i<8;i++)pt({x:tx+fxR(-8,8),y:ty+fxR(0,8),vy:-fxR(.3,.7),l:34,s:fxR(.8,1.4),cs:['#ffffff','#d6f2ff','#8fd0ff'],sh:'ring',lw:.4,dl:i*2});sgLay(s,id,br,big)}},
+ /* Galecrag: wind coils round its horns, it lowers its head and rams */
+ 10:{act:async(s,m,e,P)=>{fxAdd(44,(q,p)=>{const[x,y]=anc(s,'h');q.globalAlpha=.9*Math.sin(p*Math.PI);q.strokeStyle=p*10%2<1?'#ffffff':'#b4f0e0';q.lineWidth=.7;for(let k=0;k<3;k++){q.beginPath();q.ellipse(x,y,6+k*3,(6+k*3)*.45,0,p*12+k*2,p*12+k*2+3);q.stroke()}});
+    mo(s,320,p=>({r:-sgn(s)*.12*EZ.s(p)}));await wait(260);emit(s,'h','air',16,3,{sp:.1});await dash(s,{wind:120,go:170,fr:.64,lean:.26,crouch:.12})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{impStar(tx,ty,9,'#ffffff');shockRing(tx,ty,'#b4f0e0',24,18,1.2,.5);burst('earth',tx,ty,8,1.4);for(let i=0;i<10;i++)pt({x:tx,y:ty,vx:sgn(s)*fxR(.6,1.6),vy:fxR(-.6,.6),l:14,s:.4,cs:P,sh:'spark',len:6,add:1});fxShake(3,260);sgLay(s,id,br,big)}},
+ /* Solcub: its mane blazes like the noon sun and it charges */
+ 11:{act:async(s,m,e,P)=>{const f=B.fx[s];f.aura={c:'#ffb24a',k:1};const[hx,hy]=anc(s,'h');rays(hx,hy,{n:12,len:12,frames:26,c:'#ffb24a'});emit(s,'h','light',40,2,{sp:.12});emit(s,'h','fire',30,1,{sp:.15});await wait(320);
+    await dash(s,{wind:100,go:160,fr:.64,lean:.2,crouch:.14});setTimeout(()=>{f.aura=null},300)},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{impact(s,'light',{n:16});for(let i=0;i<8;i++)ePt('fire',tx+fxR(-6,6),ty+fxR(-6,6),fxR(-.5,.5),fxR(-1,-.2));fxFlash('#fff2c0',.3,10);sgLay(s,id,br,big)}},
+ /* Kindlet: it rears, its trunk catches fire and lashes down */
+ 12:{act:async(s,m,e,P)=>{emit(s,'m','fire',40,3,{sp:.04});mo(s,380,p=>({r:-sgn(s)*.14*EZ.s(p),dy:-3*EZ.s(p)}));await wait(320);await dash(s,{wind:80,go:150,fr:.5,lean:.22})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{impStar(tx,ty,8,'#fff6c0');burst('fire',tx,ty,12,1.6);for(let j=0;j<8;j++)pt({x:tx+fxR(-8,8),y:ty+fxR(-4,8),vy:-fxR(.2,.6),l:fxR(30,46),s:1.3,s1:3,cs:['#5a4a48','#7a6a66'],sh:'smoke',a:.35,dl:6});sgLay(s,id,br,big)}},
+ /* Puddlepaw: water runs down its paddle tail, it spins and smacks */
+ 13:{act:async(s,m,e,P)=>{emit(s,'t','water',36,2,{sp:.06});fxAdd(30,(q,p)=>{const[x,y]=anc(s,'t');q.globalAlpha=.8*Math.sin(p*Math.PI);q.strokeStyle='#8fd0ff';q.lineWidth=.8;q.beginPath();q.arc(x,y,4+p*3,p*10,p*10+3.6);q.stroke()});await wait(240);await dash(s,{fr:.5,spin:1,go:200})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{splash(tx,ty+4,20,1.4);shockRing(tx,ty,'#ffffff',20,16,1.2,.5);mo(oth(s),400,p=>({sy:1-.08*EZ.s(p),dy:2*EZ.s(p)}));sgLay(s,id,br,big)}},
+ /* Molekin: pebbles circle it, then fly one after another */
+ 14:{act:async(s,m,e,P)=>{const P2=ePal('earth');fxAdd(44,(q,p)=>{const[x,y]=anc(s,'c');for(let k=0;k<4;k++){const a=p*12+k*1.57,r=12;q.globalAlpha=1;q.fillStyle=Math.sin(a)>0?P2[2]:P2[3];q.beginPath();q.arc(x+Math.cos(a)*r,y+Math.sin(a)*r*.35,1.6,0,6.283);q.fill()}});
+    await cast(s,{wind:520,up:2});for(let j=0;j<3;j++){const sh=shoot(s,'earth',14,{from:'c',arc:6+j*4,size:2,trail:1,head:(q,x,y,p)=>{q.fillStyle=P2[3];q.beginPath();q.arc(x,y,1.8,0,6.283);q.fill();q.fillStyle=P2[1];q.fillRect(x-1,y-1,1,1)}});if(j<2)await wait(90);else await sh}},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{burst('earth',tx,ty,12,1.5);impStar(tx,ty,6,P[1]);dust(oth(s),6);sgLay(s,id,br,big)}},
+ /* Breezling: a darting swoop that leaves its streamer tail in the air */
+ 15:{act:async(s,m,e,P)=>{emit(s,'t','air',30,2,{sp:.05});fxAdd(26,()=>{const[x,y]=anc(s,'c');pt({x,y,vx:-sgn(s)*.6,l:12,s:.5,cs:['#ffffff','#b4f0e0'],sh:'spark',len:8,add:1})});await wait(120);await dash(s,{wind:90,go:110,fr:.6,lean:.24})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{feathers(tx,ty,6,['#ffffff','#d8fff0','#8adcc0']);for(let i=0;i<10;i++)pt({x:tx,y:ty,vx:sgn(s)*fxR(.6,1.8),vy:fxR(-.5,.5),l:14,s:.4,cs:P,sh:'spark',len:7,add:1});sgLay(s,id,br,big)}},
+ /* Glimmerkit: its tail tip gathers the dawn and flicks a spinning star */
+ 16:{act:async(s,m,e,P)=>{glowAt(s,'t','#ffdf4a',40,8);emit(s,'t','light',36,1,{sp:.05});mo(s,420,p=>({r:sgn(s)*.08*Math.sin(p*Math.PI*2)}));await cast(s,{wind:360});
+    await shoot(s,'light',18,{from:'t',arc:14,size:3,trail:2,head:(q,x,y,p)=>{q.globalCompositeOperation='lighter';q.save();q.translate(x,y);q.rotate(p*12);q.fillStyle='#fff6a0';q.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,R=k%2?1.2:4.5;q.lineTo(Math.cos(a)*R,Math.sin(a)*R)}q.fill();q.restore()}})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{rays(tx,ty,{n:10,len:16});burst('light',tx,ty,12,1.4);sgLay(s,id,br,big)}},
+ /* Duskmouse: it dashes low trailing smoke and cracks its long tail like a whip */
+ 17:{act:async(s,m,e,P)=>{emit(s,'g','shadow',40,2,{sp:.12});emit(s,'t','shadow',30,1,{sp:.04});await wait(160);await dash(s,{wind:180,go:150,fr:.5,lean:.1,crouch:.22})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{burst('shadow',tx,ty,14,1.5);for(let i=0;i<8;i++)pt({x:tx+fxR(-10,10),y:ty+fxR(-6,6),vx:fxR(-.4,.4),vy:-fxR(.1,.4),l:fxR(30,46),s:1.4,s1:3.2,cs:['#4a3a6a','#2a1a40'],sh:'smoke',a:.45});sgLay(s,id,br,big)}},
+ /* Hoopember: its flame crest fans open and shoots five flame darts */
+ 18:{act:async(s,m,e,P)=>{fxAdd(40,(q,p)=>{const[x,y]=anc(s,'h');SGF.crest(q,Math.min(.45,p*.8),{tx:x,ty:y,s:.7,al:Math.sin(p*Math.PI)})});await cast(s,{wind:380,up:2});
+    for(let j=0;j<5;j++){const sh=shoot(s,'fire',14,{from:'h',arc:(j-2)*6,size:1.6,trail:2});if(j<4)await wait(50);else await sh}},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{burst('fire',tx,ty,14,1.6);shockRing(tx,ty,P[1],16,14,1,.5);sgLay(s,id,br,big)}},
+ /* Splashpup: sea foam gathers in its curl and it hurls a curling wave */
+ 19:{act:async(s,m,e,P)=>{emit(s,'h','water',40,2,{sp:.08});fxAdd(36,()=>{const[x,y]=anc(s,'h');pt({x:x+fxR(-4,4),y:y+fxR(-3,3),vy:-.2,l:20,s:.7,cs:['#ffffff'],sh:'ring',lw:.4})});await cast(s,{wind:380,up:3});
+    const[ax,ay]=anc(s,'g'),[tx,ty]=anc(oth(s),'g');await waveRoll(ax+sgn(s)*6,ay,tx,ty,ePal('water'),{frames:24,h:18})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{splash(tx,ty,24,1.8);for(let i=0;i<10;i++)pt({x:tx+fxR(-10,10),y:ty+fxR(-6,8),vy:-fxR(.2,.6),l:30,s:fxR(.6,1.2),cs:['#ffffff','#d6f2ff'],sh:'ring',lw:.4,dl:i});sgLay(s,id,br,big)}},
+ /* Glidekin: it leaps, glides down on its cloud tail and sweeps through */
+ 20:{act:async(s,m,e,P)=>{await mo(s,300,p=>({dy:-20*EZ.o(p),sy:1+.05*p}));fxAdd(34,()=>{const[x,y]=anc(s,'t');pt({x,y,vx:fxR(-.2,.2),vy:fxR(-.2,.1),l:30,s:1.6,s1:3,cs:['#f4faff','#d8e8f8'],sh:'smoke',a:.7})});
+    mo(s,460,p=>({dy:-20*(1-EZ.i(Math.min(1,p*1.4)))}));await dash(s,{wind:60,go:180,fr:.58,lean:.28})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{for(let i=0;i<10;i++)pt({x:tx,y:ty,vx:sgn(s)*fxR(.4,1.6),vy:fxR(-.6,.6),l:14,s:.4,cs:P,sh:'spark',len:6,add:1});fxFlash('#f4faff',.2,8);sgLay(s,id,br,big)}},
+ /* Mossnub: the sapling on its shell glows, the ground rumbles and an olive grove springs up under the foe */
+ 21:{act:async(s,m,e,P)=>{glowAt(s,'h','#8ac46a',50,9);fxAdd(40,()=>{const[x,y]=anc(s,'h');if(Math.random()<.5)pt({x:x+fxR(-6,6),y:y+fxR(-4,2),vx:fxR(-.4,.4),vy:-fxR(.2,.5),vr:.2,l:30,s:1,cs:['#a8c890','#7aa05a'],sh:'leaf'})});
+    await cast(s,{wind:420,up:1});fxShake(2,300);const[gx,gy]=anc(s,'g'),[tx,ty]=anc(oth(s),'g');
+    await new Promise(res=>fxAdd(18,(q,p)=>{const x=fxL(gx,tx,p),y=fxL(gy,ty,p);q.fillStyle='#4a3420';q.fillRect(x-2,y-.5,4,1);if(Math.random()<.6)pt({x,y,vx:fxR(-.3,.3),vy:-fxR(.4,.9),ay:.05,vr:.2,l:20,s:.8,cs:['#7aa05a','#a8c890'],sh:'leaf'});if(p>=1-1/18)res()}))},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{const t=oth(s);for(let i=0;i<12;i++)pt({x:tx+fxR(-12,12),y:ty+fxR(-6,10),vx:fxR(-.6,.6),vy:-fxR(.3,.9),ay:.02,vr:fxR(-.2,.2),wob:.2,l:fxR(36,50),s:1.1,cs:['#a8c890','#7aa05a','#5a8a3a'],sh:'leaf'});mo(t,520,p=>({dy:-5*Math.sin(p*Math.PI)}));sgLay(s,id,br,big)}},
+ /* Dovelet: its laurel ring brightens and it throws the ring like a discus */
+ 22:{act:async(s,m,e,P)=>{const[hx,hy]=anc(s,'h');halo(hx,hy-6,{r:8,frames:40,c:'#ffe58a'});await cast(s,{wind:380,up:2});
+    await shoot(s,'light',20,{from:'h',arc:10,size:2,trail:1,head:(q,x,y,p)=>{q.globalCompositeOperation='lighter';q.strokeStyle='#ffe58a';q.lineWidth=1.4;q.beginPath();q.ellipse(x,y,5,1.6+Math.abs(Math.sin(p*14))*1.6,0,0,6.283);q.stroke();q.fillStyle='#c8e07a';for(let k=0;k<4;k++){const a=k*1.57+p*14;q.fillRect(x+Math.cos(a)*5-.5,y+Math.sin(a)*2-.5,1.2,1.2)}}})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{burst('light',tx,ty,12,1.4);feathers(tx,ty,6);sgLay(s,id,br,big)}},
+ /* Flitnyx: wings fold, it drops into a swoop and its moon-marked wings cut past */
+ 23:{act:async(s,m,e,P)=>{fxAdd(24,(q,p)=>{const[x,y]=anc(s,'m');q.globalAlpha=1-p;q.strokeStyle='#c3a6ff';q.lineWidth=.5;for(let k=0;k<3;k++){q.beginPath();q.arc(x,y,2+k*3+p*6,-.8,.8);q.stroke()}});mo(s,300,p=>({sx:1-.12*EZ.s(p)}));await wait(220);
+    mo(s,460,p=>({dy:10*Math.sin(Math.min(1,p*1.4)*Math.PI)}));await dash(s,{wind:80,go:170,fr:.58,lean:.2})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{burst('shadow',tx,ty,14,1.5);for(let j=0;j<3;j++)shockRing(tx,ty,j%2?'#9b6bff':'#efe4ff',10+j*6,16+j*4,.8,.9);sgLay(s,id,br,big)}},
+ /* Inkpip: it puffs up and squirts a jet of ink that blooms into a cloud */
+ 24:{act:async(s,m,e,P)=>{mo(s,360,p=>({sx:1+.08*EZ.s(p),sy:1+.06*EZ.s(p)}));await cast(s,{wind:340});
+    await shoot(s,'shadow',18,{arc:4,size:3,trail:2,head:(q,x,y,p)=>{q.fillStyle='#1a1030';q.beginPath();q.arc(x,y,3.4,0,6.283);q.fill();pt({x,y,vx:fxR(-.2,.2),vy:fxR(-.2,.2),l:22,s:1.2,s1:2.6,cs:['#1a1030','#2a1a40'],sh:'smoke',a:.7})}})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{const t=oth(s);for(let i=0;i<16;i++)pt({x:tx+fxR(-6,6),y:ty+fxR(-6,6),vx:fxR(-.8,.8),vy:fxR(-.6,.4),dr:.94,l:fxR(40,60),s:2,s1:4.5,cs:['#1a1030','#2a1a40','#3a2a5a'],sh:'smoke',a:.7});mo(t,700,p=>({a:1-.4*EZ.s(p)}));sgLay(s,id,br,big)}},
+ /* Gleamchick: its three crest feathers light up as eyes, and eye-spots fly */
+ 25:{act:async(s,m,e,P)=>{fxAdd(44,(q,p)=>{const[x,y]=anc(s,'h');q.globalCompositeOperation='lighter';q.globalAlpha=Math.sin(p*Math.PI);for(let k=-1;k<=1;k++)q.drawImage(glowTex('#3aa8c0'),x+k*4-3,y-8-Math.abs(k)*-2-3,6,6)});mo(s,420,p=>({sy:1+.06*EZ.s(p)}));await cast(s,{wind:400});
+    for(let j=0;j<3;j++){const sh=shoot(s,'light',16,{from:'h',arc:(j-1)*8,size:2,trail:1,head:(q,x,y,p)=>{SGF.eyespot(q,.6,{tx:x,ty:y,s:.35})}});if(j<2)await wait(80);else await sh}},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{fxFlash('#fffbd2',.35,10);rays(tx,ty,{n:10,len:16,c:'#3aa8c0'});sgLay(s,id,br,big)}},
+ /* Sootdig: it dives into its burrow, tunnels under the foe and bursts up by lantern light */
+ 26:{act:async(s,m,e,P)=>{dust(s,10);await sgVanish(s,{dy:8,tint:'earth'});const[gx,gy]=anc(s,'g'),[tx,ty]=anc(oth(s),'g');
+    await new Promise(res=>fxAdd(20,(q,p)=>{const x=fxL(gx,tx,p),y=fxL(gy,ty,p);q.fillStyle='#3a2414';q.fillRect(x-2,y-.5,4,1);ePt('earth',x+fxR(-2,2),y,fxR(-.3,.3),-fxR(.5,1),{l:14});q.globalCompositeOperation='lighter';q.drawImage(glowTex('#ffcf6a'),x-4,y-4,8,8);if(p>=1-1/20)res()}));
+    await sgAppear(s,{fr:.9,from:12})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{const t=oth(s),[gx,gy]=anc(t,'g');for(let i=0;i<14;i++)ePt('earth',gx+fxR(-8,8),gy,fxR(-.8,.8),-fxR(1,2),{l:28});mo(t,520,p=>({dy:-9*Math.sin(Math.min(1,p*1.5)*Math.PI)}));fxShake(3,280);sgLay(s,id,br,big)}},
+ /* Kilnkin: it glows like a forge, rears and brings its body down like a hammer on an anvil */
+ 27:{act:async(s,m,e,P)=>{mo(s,700,p=>({gl:.8*EZ.s(p),gc:'#ff5a1a'}));emit(s,'in','fire',40,2);await mo(s,300,p=>({dy:-6*EZ.o(p),r:-sgn(s)*.1*p}));mo(s,200,p=>({dy:-6*(1-p),r:-sgn(s)*.1*(1-p)}));await dash(s,{wind:40,go:150,fr:.55,lean:.22})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{const[gx,gy]=anc(oth(s),'g');for(let i=0;i<16;i++)pt({x:tx,y:ty,vx:fxR(-1.6,1.6),vy:-fxR(.5,1.8),ay:.06,l:fxR(18,30),s:.5,cs:['#fff6c0','#ffd23d','#ff5a1a'],sh:'spark',len:4,add:1});fxShake(4,300);decal(gx,gy,'#2a1408',100,14);sgLay(s,id,br,big)}},
+ /* Finnip: it leaps and spins, and a twin spiral of mist ribbons out */
+ 28:{act:async(s,m,e,P)=>{await mo(s,520,p=>({dy:-16*Math.sin(p*Math.PI),r:sgn(s)*EZ.io(p)*6.283}));cast(s,{wind:160});
+    await new Promise(res=>fxAdd(22,(q,p)=>{const[ax,ay]=anc(s,'m'),[tx,ty]=anc(oth(s),'c'),u=EZ.o(p);q.lineCap='round';for(const ph of[0,Math.PI]){q.globalAlpha=.9;q.strokeStyle=ph?'#ffffff':'#8fd0ff';q.lineWidth=1.1;q.beginPath();
+      for(let k=0;k<=16;k++){const t=k/16*u,x=fxL(ax,tx,t),y=fxL(ay,ty,t)+Math.sin(t*14+ph+p*10)*4;k?q.lineTo(x,y):q.moveTo(x,y)}q.stroke()}if(p>=1-1/22)res()}))},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{splash(tx,ty,16,1.2);for(let i=0;i<10;i++)ePt('water',tx,ty,sgn(s)*fxR(.2,1.2),fxR(-1.2,.2),{l:22});sgLay(s,id,br,big)}},
+ /* Magpip: a glint on its beak, a quick hop in and out, and a gold glint snatched back */
+ 29:{act:async(s,m,e,P)=>{glowAt(s,'m','#ffdf4a',30,5);await wait(160);await dash(s,{wind:120,go:100,fr:.6,lean:.16,back:200})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{burst('light',tx,ty,10,1.3);burst('shadow',tx,ty,6,1);setTimeout(()=>{const[ax,ay]=anc(s,'m');fxAdd(24,(q,p)=>{const u=EZ.io(p),x=fxL(tx,ax,u),y=fxL(ty,ay,u)-Math.sin(u*Math.PI)*12;q.globalCompositeOperation='lighter';q.drawImage(glowTex('#ffdf4a'),x-4,y-4,8,8);q.fillStyle='#ffffff';q.fillRect(x-.5,y-.5,1,1)})},260);sgLay(s,id,br,big)}},
+ /* Tufflick: its ear tufts catch fire, it crouches low and pounces from high */
+ 30:{act:async(s,m,e,P)=>{emit(s,'h','fire',44,2,{sp:.05});mo(s,700,p=>({dy:p<.35?3*EZ.s(p/.35*.5):-22*Math.sin(Math.min(1,(p-.35)/.65*1.3)*Math.PI)}));await dash(s,{wind:280,go:170,fr:.6,lean:.2,crouch:.22})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{burst('fire',tx,ty,14,1.6);slashes(s,'fire',{n:3,len:14});fxAdd(50,()=>{if(Math.random()<.4)ePt('fire',tx+fxR(-6,6),ty+fxR(-4,4),0,-.3,{l:16})});sgLay(s,id,br,big)}},
+ /* Cygnlet: it arches its neck, its halo glows, and a song of light flows to the foe */
+ 31:{act:async(s,m,e,P)=>{const[hx,hy]=anc(s,'h');halo(hx,hy-5,{r:7,frames:46,c:'#fff6c0'});mo(s,500,p=>({r:-sgn(s)*.06*EZ.s(p)}));await cast(s,{wind:420,up:2});
+    beam(s,['#8fd0ff','#fff6c0','#ffffff'],{w:2.6,frames:36,wob:2});const[ax,ay]=anc(s,'m'),[tx,ty]=anc(oth(s),'c');for(let j=0;j<6;j++)pt({x:ax,y:ay,vx:(tx-ax)/30,vy:(ty-ay)/30-.3,ay:.01,l:30,s:1.4,cs:['#ffffff','#fff6c0'],sh:'note',ch:j%2?'♪':'♫',dl:j*3});await wait(320)},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{shockRing(tx,ty,'#fff6c0',22,20,1.2,.6);feathers(tx,ty,6);burst('light',tx,ty,10,1.2);sgLay(s,id,br,big)}},
+ /* Peckling: it flies up out of sight and drops a bone onto the foe */
+ 32:{act:async(s,m,e,P)=>{dust(s,8);mo(s,1300,p=>({dy:p<.32?-80*EZ.i(p/.32):p<.62?-80:-80*(1-EZ.o((p-.62)/.38)),a:p<.32?1-p:p<.62?.68:.68+(p-.62)/.38*.32}));await wait(420);
+    const[tx,ty]=anc(oth(s),'c');await new Promise(res=>fxAdd(10,(q,p)=>{q.globalAlpha=.8;q.strokeStyle='#ffffff';q.lineWidth=.5;q.beginPath();q.moveTo(tx,ty-40);q.lineTo(tx,fxL(ty-40,ty-10,p));q.stroke();if(p>=.9)res()}))},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{setTimeout(()=>{burst('earth',tx,ty,14,1.6);impStar(tx,ty,8,'#f4ead6');fxShake(3,260);dust(oth(s),8)},170);sgLay(s,id,br,big)}},
+ /* Griffling: the sun on its chest flares and it hurls it like a spinning shield */
+ 33:{act:async(s,m,e,P)=>{glowAt(s,'c','#ffdf4a',46,10);mo(s,520,p=>({sx:1+.08*EZ.s(p)}));await cast(s,{wind:420});
+    await shoot(s,'light',18,{from:'c',arc:6,size:3,trail:2,head:(q,x,y,p)=>{const w=Math.abs(Math.cos(p*16))*5+1;q.fillStyle='#e0a820';q.beginPath();q.ellipse(x,y,w,5,0,0,6.283);q.fill();q.fillStyle='#ffef8a';q.beginPath();q.ellipse(x,y,w*.7,3.6,0,0,6.283);q.fill()}})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{rays(tx,ty,{n:14,len:22});fxFlash('#fffbd2',.35,10);shockRing(tx,ty,'#ffef8a',26,18,1.4,.5);sgLay(s,id,br,big)}},
+ /* Umbrakin: it wraps itself in its cloak-wings, its eyes glow violet, it vanishes and strikes from beside the foe */
+ 34:{act:async(s,m,e,P)=>{fxAdd(40,(q,p)=>{const[x,y]=anc(s,'h');q.globalCompositeOperation='lighter';q.globalAlpha=Math.sin(p*Math.PI);for(const k of[-2,2])q.drawImage(glowTex('#9b6bff'),x+k-3,y-3,6,6)});await mo(s,320,p=>({sx:1-.2*EZ.s(p)*.5}));
+    await sgVanish(s,{ms:220});await wait(140);const[tx,ty]=anc(oth(s),'c');for(let i=0;i<10;i++)ePt('shadow',tx+sgn(s)*14+fxR(-4,4),ty+fxR(-8,8),0,-.3);await sgAppear(s,{fr:1.05,hold:380})},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{dim('#0a0418',.3,30);for(let i=0;i<10;i++)pt({x:tx+fxR(-6,6),y:ty+fxR(-6,6),vx:fxR(-1,1),vy:fxR(-.8,.2),ay:.02,vr:fxR(-.2,.2),l:40,s:1.2,cs:['#2a1660','#1a0a30','#6a3ac0'],sh:'leaf'});burst('shadow',tx,ty,16,1.8);fxShake(4,300);sgLay(s,id,br,big)}},
+ /* Thalassor: steam bursts from its blowhole, the ground glows and a geyser of magma erupts */
+ 35:{act:async(s,m,e,P)=>{fxAdd(40,()=>{const[x,y]=anc(s,'h');pt({x:x+fxR(-2,2),y,vx:fxR(-.3,.3),vy:-fxR(.8,1.4),dr:.95,l:30,s:1.4,s1:3.6,cs:['#ffffff','#e8f4ff'],sh:'smoke',a:.6})});await cast(s,{wind:400,up:3});
+    const[gx,gy]=anc(oth(s),'g');fxShake(3,400);await new Promise(res=>fxAdd(24,(q,p)=>{q.globalCompositeOperation='lighter';q.globalAlpha=p;q.drawImage(glowTex('#ff5a1a'),gx-14,gy-6,28,12);if(Math.random()<.5)ePt('fire',gx+fxR(-8,8),gy,0,-.6);if(p>=1-1/24)res()}))},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{const[gx,gy]=anc(oth(s),'g');fxAdd(46,()=>{for(let j=0;j<2;j++)ePt('fire',gx+fxR(-5,5),gy-fxR(0,30),fxR(-.4,.4),-fxR(.6,1.4))});for(let i=0;i<10;i++)pt({x:gx+fxR(-8,8),y:gy-fxR(20,40),vy:-fxR(.2,.6),l:50,s:2,s1:4,cs:['#ffffff','#e8f4ff'],sh:'smoke',a:.5,dl:10});fxFlash('#ffb24a',.25,10);sgLay(s,id,br,big)}},
+ /* Horalis: night falls, its great eyes open and twin violet beams stare the foe down */
+ 36:{act:async(s,m,e,P)=>{dim('#05020c',.45,80);fxAdd(46,(q,p)=>{const[x,y]=anc(s,'h');q.globalCompositeOperation='lighter';q.globalAlpha=Math.sin(Math.min(1,p*1.5)*Math.PI*.5);for(const k of[-3,3])q.drawImage(glowTex('#ffe58a'),x+k-4,y-4,8,8)});await cast(s,{wind:420});
+    beam(s,['#2a1660','#9b6bff','#efe4ff'],{w:2.4,frames:28,from:'h'});await wait(120);beam(s,['#2a1660','#c3a6ff','#ffffff'],{w:1.6,frames:24,from:'h',wob:.8});await wait(160)},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{burst('shadow',tx,ty,16,1.6);for(let i=0;i<6;i++)pt({x:tx+fxR(-8,8),y:ty-fxR(0,10),vx:fxR(-.5,.5),vy:fxR(-.3,.3),ay:.02,vr:.1,wob:.3,l:50,s:1.3,cs:['#6a5a8a','#4a3a6a'],sh:'leaf'});sgLay(s,id,br,big)}},
+ /* Heliaurus: it stamps, its horns blaze gold and it charges in a trail of dust */
+ 37:{act:async(s,m,e,P)=>{const f=B.fx[s];await mo(s,300,p=>({dy:-6*Math.sin(p*Math.PI)}));fxShake(4,260);dust(s,14);glowAt(s,'h','#ffdf4a',50,8);f.aura={c:'#ffdf4a',k:.8};
+    fxAdd(26,()=>{const[x,y]=anc(s,'g');pt({x:x+fxR(-6,6),y:y-fxR(0,3),vx:-sgn(s)*fxR(.2,.6),vy:-fxR(.1,.4),dr:.94,l:30,s:1.4,s1:3,cs:['#efe6d2','#d8ccb4'],sh:'smoke',a:.5})});await wait(160);
+    await dash(s,{wind:120,go:170,fr:.66,lean:.22,crouch:.16});setTimeout(()=>{f.aura=null},300)},
+   hit:(s,m,e,P,tx,ty,big,br,id)=>{const[gx,gy]=anc(oth(s),'g');impact(s,'earth',{big:true,n:16});rays(tx,ty,{n:12,len:22});fxShake(5,340);decal(gx,gy,'#4a3420',120,16);mo(oth(s),460,p=>({dy:-6*Math.sin(p*Math.PI),dx:sgn(s)*4*EZ.s(p)}));sgLay(s,id,br,big)}}};
 /* Gift skills per element: what the body does, plus a look on the target */
 const GFX={
  u_fire1:(s)=>{const[x,y]=anc(s,'g');fxAdd(40,()=>{for(let i=0;i<2;i++)ePt('fire',x+fxR(-12,12),y,0,fxR(-1.4,-.6),{l:20})})},

@@ -5770,20 +5770,20 @@ const FILM=(()=>{
     BORN.forEach(([ln,x0,y0],i)=>{const tb=51.2+i*.6,f=FRUIT[i*1.6|0];if(t<tb-1.8||t>59.5)return;
       if(t<tb){const u=sm(tb-1.8,tb,t),x=lerp(f[0],x0,u),y=lerp(f[1],y0,u)-Math.sin(u*Math.PI)*260;glowA(x,y,26,'rgba(235,210,255,1)',a);glowA(x,y,60,'rgba(180,130,255,.6)',a);return}
       const d=t-tb;if(d<.7)glowA(x0,y0-50,120*(1+d),'rgba(235,215,255,.85)',a*(1-d/.7));
-      const run=55.4+i*.16,r=t>run,x=r?x0+(t-run)**1.5*190+(t-run)*80:x0,pop=Math.min(1,.35+d*2.4)+Math.max(0,.16-Math.abs(d-.3))*1.6;
-      mon(ln,x,y0,150,{flip:!r,mode:r?'run':'idle',ph:r?t*11+i:t*3+i,sc:pop,a})})}
+      const run=55.4+i*.16,r=t>run,x=r?x0-(t-run)**1.5*190-(t-run)*80:x0,pop=Math.min(1,.35+d*2.4)+Math.max(0,.16-Math.abs(d-.3))*1.6;
+      mon(ln,x,y0,150,{mode:r?'run':'idle',ph:r?t*11+i:t*3+i,sc:pop,a})})}
 
   /* ===== 7. Anispi roam at night, people fear them (58-68) — the older 'wild' painting, with the herd crossing in front ===== */
   const HERD=[[11,295,52,.9],[2,318,58,1.1],[13,302,44,1],[17,322,40,1.3],[12,290,50,.95],[21,330,56,.85],[16,298,46,1.2],[4,326,54,1.05],[3,308,48,1.25],[5,316,56,.9],[1,334,50,1]];
-  function wild(){const a=sm(57.8,59.2,t)*(1-sm(66.6,68,t));if(a<=0)return;const[cx,cy,z]=key([[58.5,150,250,1],[63.6,470,250,1],[67,470,292,2.05]]);if(!cam('wild',cx,cy,z))return;
+  function wild(){const a=sm(57.8,59.2,t)*(1-sm(66.6,68,t));if(a<=0)return;const[cx,cy,z]=key([[58.5,470,250,1],[63.6,330,250,1],[67,330,292,2.05]]);if(!cam('wild',cx,cy,z))return;
     back(a);toP();
     /* torches flicker on the village walls */
     [[468,160],[492,156],[514,152],[540,150],[455,170]].forEach(([x,y],i)=>glowA(x,y,(9+3*Math.sin(t*9+i*2))*(1+.2*Math.sin(t*23+i)),'rgba(255,170,60,.9)',a));
     for(let i=0;i<16;i++){const tw=Math.max(0,Math.sin(t*2+i*4.1));glowA(R(i,90)*640,R(i,91)*120,1.5+tw*2,'rgba(255,250,230,.9)',a*tw)}
-    HERD.forEach(([ln,y,s,v],i)=>{const t0=57.4+R(i,92)*2.4,x=40+(t-t0)*105*v;if(t<t0||x>700)return;mon(ln,x,y,s,{mode:'run',ph:t*(10+R(i,93)*4)+i,a})});
-    [[6,70],[22,55],[33,85]].forEach(([ln,y],i)=>{const t0=58.8+i*1.2,x=60+(t-t0)*110;if(t<t0||x>700)return;mon(ln,x,y+Math.sin(t*2+i)*6,34,{mode:'fly',ph:t*9+i,a})});
+    HERD.forEach(([ln,y,s,v],i)=>{const t0=57.4+R(i,92)*2.4,x=640-(t-t0)*105*v;if(t<t0||x<-60)return;mon(ln,x,y,s,{mode:'run',ph:t*(10+R(i,93)*4)+i,a})});
+    [[6,70],[22,55],[33,85]].forEach(([ln,y],i)=>{const t0=58.8+i*1.2,x=620-(t-t0)*110;if(t<t0||x<-60)return;mon(ln,x,y+Math.sin(t*2+i)*6,34,{mode:'fly',ph:t*9+i,a})});
     /* the flame fox runs, stumbles near the village and lies down, hurt; it turns to face back the way it came */
-    const fall=63.6;let x,o;if(t<fall){x=Math.min(462,-40+(t-58.4)*96);o={mode:'run',ph:t*10}}else{const d=t-fall,u=sm(0,.8,d);x=462+u*12;o={flip:d>.5,mode:d<.8?null:'lie',rot:d<.8?Math.sin(u*Math.PI)*.9:0,ph:t*2}}
+    const fall=63.6;let x,o;if(t<fall){x=Math.max(336,700-(t-58.4)*70);o={mode:'run',ph:t*10}}else{const d=t-fall,u=sm(0,.8,d);x=336-u*12;o={mode:d<.8?null:'lie',rot:d<.8?-Math.sin(u*Math.PI)*.9:0,ph:t*2}}
     const fl=t<fall?1:1-sm(fall,fall+3,t)*.55;glowA(x,296,32*fl,'rgba(255,140,60,.7)',a*fl);mon(0,x,305,52,{...o,a})}
 
   /* ===== 8-9. Aelia and the first bond (66.5-86) ===== */
@@ -5846,7 +5846,7 @@ const FILM=(()=>{
   function finale(){if(t<119.5)return;const a=sm(119.6,121,t);const[cx,cy,z]=key([[119.5,378,560,1.15],[127,378,700,1],[135,378,760,.98]]);if(!cam('omphalos',cx,cy,z))return;back(a);toP();
     FRUIT.forEach(([x,y],i)=>glowA(x,y,16+5*Math.sin(t*2.4+i),'rgba(240,225,255,.95)',a*.8));
     PATHS.forEach(([c,L],k)=>{for(let i=0;i<12;i++){const u=(t*.22+i/12+k*.3)%1,[x,y]=along(L,u);glowA(x,y,8,hexA(c,.9),a*Math.sin(u*Math.PI))}});
-    BORN.forEach(([ln],i)=>{const t0=121.2+i*.55,x=-90+(t-t0)*150,y=1190+(i%2)*45;if(t<t0||x>860)return;mon(ln,x,y,140,{mode:'run',ph:t*10+i,a})});
+    BORN.forEach(([ln],i)=>{const t0=121.2+i*.55,x=850-(t-t0)*150,y=1190+(i%2)*45;if(t<t0||x<-100)return;mon(ln,x,y,140,{mode:'run',ph:t*10+i,a})});
     toS();const la=sm(121.4,123,t)*(1-sm(132.5,134.5,t));if(la>0){const u=Math.min(W/400,H/860)*1.05,y0=H*.17;q.save();q.translate(W/2,y0);q.scale(u,u);q.globalAlpha=la;q.textAlign='center';q.textBaseline='middle';
       glowA(0,10,230,'rgba(180,130,255,.55)',la);q.font="44px 'Press Start 2P',monospace";q.lineJoin='round';q.strokeStyle='#2a145a';q.lineWidth=12;q.strokeText('ANISPI',0,0);
       const sw=((t-121.4)*.5)%1.6,g=q.createLinearGradient(-180,-30,180,30);g.addColorStop(0,'#fff4d8');g.addColorStop(cl(sw,.05,.95),'#ffffff');g.addColorStop(1,'#e8d8ff');q.fillStyle=g;q.fillText('ANISPI',0,0);

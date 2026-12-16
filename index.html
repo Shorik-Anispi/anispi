@@ -5819,12 +5819,12 @@ const FILM=(()=>{
 
   /* ===== 12-13. the five Soul Masters, then iron (96-113) ===== */
   const SIGX=[101,207,319,433,553],SIGY=[70,98,90,95,68],SIGT=[99,100.3,101.6,103,104.5],SIGC=['#9ad8ff','#ff8a6a','#8ab8ff','#8ae09a','#ffe08a'];
-  const MAST=[[10,1,36,144,100],[11,2,252,160,84],[9,1,370,166,80],[10,2,488,162,84],[9,2,612,146,84]];
+  const MAST=[[3,2,36,144,100],[0,2,252,160,90],[1,2,370,166,86],[2,2,488,162,88],[4,2,612,146,88]];
   const SHD={};const shade=(ln,stg)=>{const k=ln+'_'+stg;if(SHD[k])return SHD[k];const im=pic(ln,stg);if(!im)return null;const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
     x.drawImage(im,0,0);x.globalCompositeOperation='source-atop';const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#3a2c66');g.addColorStop(1,'#241a44');x.fillStyle=g;x.fillRect(0,0,256,256);return SHD[k]=c};
   function sigils(){if(t<96.3||t>113.5)return;const a=sm(96.3,97.4,t)*(1-sm(112.4,113.4,t)),slide=(1-eo(sm(96.3,99,t)))*H*.9,[cx,z]=key([[99,101,1],[104.5,553,1],[112,520,1.12]]);
     if(!cam('sigils2',cx,179,z,slide))return;back(a);toP();
-    /* each Master's ace Anispi stands beside them as a shadow: Orin's Cragram, Ignatia's Sunregent, Nerissa's Prismaw, Doros's Summitaur, Ianthe's Auroracle */
+    /* each Master stands with the shadow of their ace, the last form of their element's Rite Anispi line: Orin air, Ignatia fire, Nerissa water, Doros earth, Ianthe light */
     MAST.forEach(([ln,stg,x,y,sz],i)=>{const c=shade(ln,stg);if(!c)return;const b=Math.sin(t*1.3+i)*.02;q.save();q.translate(x,y);q.scale(1-b*.5,1+b);draw(c,-sz/2,-sz*.95,sz,sz,{a:a*.52});q.restore()});toS();const s=P.ps/2.4;q.save();q.globalCompositeOperation='lighter';
     for(let i=0;i<5;i++){const T=SIGT[i],[x,y]=pp(SIGX[i],SIGY[i]);if(t<T-1.2)continue;
       if(t<T){const u=sm(T-1.2,T,t);q.restore();shard(x+(1-u)*40,lerp(-40,y,u),u*6,a,.7);q.save();q.globalCompositeOperation='lighter';continue}
